@@ -1,0 +1,16 @@
+(CURSO\venv - Python 3.14.10) PS D:\DiscoX\GIT\CURSO\src\Bloque_36> python verificar_servicio_01.py
+PASA  DOC-1 documentacion en /docs -> rutas documentadas: ['/consulta', '/pedidos/{pedido_id}', '/salud']
+PASA  DOC-2 campos documentados -> todos los campos tienen descripcion
+PASA  DOC-3 errores documentados por endpoint -> /consulta ['200', '422'], /pedidos ['200', '404', '422']
+PASA  CA-01 respuesta con respuesta y fuentes -> estado 200, campos ['fuentes', 'respuesta']
+PASA  CA-02 fuente [docN] citada en el texto -> fuentes: ['[doc1]']
+PASA  CA-03 pregunta vacia: 422 con formato comun y luego 200 -> vacia: 422 ['pregunta'], siguiente: 200
+PASA  CA-12 sin informacion: no inventa -> fuentes: []
+PASA  RF-03 estado del pedido simulado CH-1001 -> estado: en tránsito, llega en 2 días hábiles
+PASA  RF-3b pedido inexistente CH-9999: 404 -> 404 {'codigo': 'no_encontrado', 'mensaje': 'No existe el pedido CH-9999.'}
+PASA  RF-3c pedido mal formado ABC: 422 -> 422 ['pedido_id']
+PASA  ERR-1 metodo no permitido: 405 -> 405
+error interno en POST /consulta: RuntimeError
+PASA  ERR-2 error interno: 500 sin detalles -> 500, clave expuesta: False
+
+12 de 12 comprobaciones cumplidas

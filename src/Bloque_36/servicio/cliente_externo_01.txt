@@ -1,0 +1,18 @@
+(CURSO\venv - Python 3.14.10) PS D:\DiscoX\GIT\CURSO\src\Bloque_36> python -m servicio.cliente_externo_01
+PASA  V-01 POST /consulta -> esperado 200, obtenido 200
+PASA  V-02 POST /consulta -> esperado 200, obtenido 200
+PASA  V-03 GET /pedidos/CH-1001 -> esperado 200, obtenido 200
+PASA  V-04 GET /salud -> esperado 200, obtenido 200
+PASA  V-05 POST /consulta -> esperado 200, obtenido 200
+PASA  I-01 POST /consulta -> esperado 422, obtenido 422
+PASA  I-02 POST /consulta -> esperado 422, obtenido 422
+PASA  I-03 POST /consulta -> esperado 422, obtenido 422
+PASA  I-04 POST /consulta -> esperado 422, obtenido 422
+PASA  I-05 POST /consulta -> esperado 422, obtenido 422
+PASA  I-06 POST /consulta -> esperado 422, obtenido 422
+PASA  I-07 GET /pedidos/ABC -> esperado 422, obtenido 422
+PASA  I-08 GET /pedidos/CH-9999 -> esperado 404, obtenido 404
+PASA  I-09 GET /consulta -> esperado 405, obtenido 405
+PASA  I-10 GET /ruta-inexistente -> esperado 404, obtenido 404
+
+15 de 15 casos cumplidos

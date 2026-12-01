@@ -1,0 +1,45 @@
+Estimados,
+
+Bloque 36: servicio FastAPI de la CHOCOLATERIA CK con validacion de entradas, 404 real para
+los pedidos inexistentes, formato comun de error {codigo, mensaje, campos} documentado en /docs,
+y pruebas con casos validos e invalidos desde dentro (pytest) y desde fuera (httpx2).
+Tengo claro que casos, cliente, registro y tests van en otras carpetas, pero los dejo todos
+en servicio/ para tener orden del Bloque 36 y su entrega.
+
+Los archivos van versionados y se importan entre si con su version (main_02 usa logica_02,
+errores_02 y esquemas_02; las pruebas usan casos_01 y main_02), asi que se ejecutan tal cual.
+Todos los comandos se ejecutan desde esta carpeta (Bloque_36).
+
+Arranque:        uvicorn servicio.main_02:app --reload
+Documentacion:   http://127.0.0.1:8000/docs
+Verificacion:    python verificar_servicio_01.py
+Pytest:          python -m pytest servicio/test_api_01.py -q
+Cliente externo: python -m servicio.cliente_externo_01
+Registro:        python -m servicio.registrar_pruebas_01
+
+
+ENTREGA: son las versiones mas altas.
+
+servicio/__init__.py
+servicio/esquemas_02.py
+servicio/logica_02.py
+servicio/errores_02.py
+servicio/main_02.py
+
+servicio/casos_01.py
+servicio/test_api_01.py
+servicio/cliente_externo_01.py
+servicio/registrar_pruebas_01.py
+servicio/registro_pruebas_01.md
+
+verificar_servicio_01.py
+
+Salidas por consola de cada uno de los scripts (evidencia de ejecucion):
+verificar_servicio_01.txt          (salida de verificar_servicio_01.py)
+servicio/test_api_01.txt           (salida de pytest con test_api_01.py)
+servicio/cliente_externo_01.txt    (salida de cliente_externo_01.py)
+servicio/registrar_pruebas_01.txt  (salida de registrar_pruebas_01.py)
+
+requirements.txt (en la raiz del repositorio)
+
+Gracias!

@@ -1,0 +1,2 @@
+(CURSO\venv - Python 3.14.10) PS D:\DiscoX\GIT\CURSO\src\Bloque_36> python -m servicio.registrar_pruebas_01
+Registro escrito en registro_pruebas_01.md: 15 de 15 casos
