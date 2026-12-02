@@ -1,0 +1,8 @@
+PASA  IMG-1 la imagen existe -> imagen chocolateria:0.1
+PASA  IMG-2 el contenedor responde en /salud -> GET /salud en el puerto 8099
+PASA  IMG-3 no corre como administrador -> uid del proceso: 10001
+PASA  IMG-4 sin claves ni git dentro -> contenido de /app: ['.', '..', 'requirements.txt', 'servicio']
+PASA  IMG-5 la tabla de casos pasa -> 15 de 15 casos
+PASA  IMG-6 el contenedor se declara sano -> estado de salud: healthy
+
+6 de 6 comprobaciones cumplidas

@@ -1,0 +1,50 @@
+Estimados,
+
+Bloque 37: primera imagen contenerizada del servicio FastAPI de la CHOCOLATERIA CK.
+El servicio del Bloque 36 se empaqueta en una imagen de Docker basada en python:3.14-slim
+(la misma version de Python del entorno virtual local, 3.14.10), con las dependencias de
+ejecucion separadas de las de prueba, instaladas antes de copiar el codigo para aprovechar
+la cache de capas, usuario sin privilegios (app, uid 10001), comprobacion de salud sobre
+/salud y Uvicorn escuchando en 0.0.0.0. El .dockerignore deja fuera .env, .git y el entorno
+virtual, y el Dockerfile copia solo la carpeta servicio/.
+
+Los archivos van versionados y se importan entre si con su version (main_02 usa logica_02,
+errores_02 y esquemas_02; verificar_imagen_01 usa casos_01).
+casos_01.py queda en la raiz, fuera de servicio/, para que no entre en la imagen.
+Todos los comandos se ejecutan desde esta carpeta (Bloque_37).
+
+Verificar Dockerfile: python verificar_dockerfile_01.py      (7 reglas DF, sin construir)
+Verificar imagen:     python verificar_imagen_01.py           (6 comprobaciones IMG, puerto 8099)
+
+Construir imagen: docker build --progress=plain -t chocolateria:0.1 .
+Ejecutar:         docker run -d --name soporte -p 8000:8000 chocolateria:0.1
+Estado y salud:   docker ps
+Usuario:          docker exec soporte id
+Contenido /app:   docker exec soporte ls -a /app
+Detener y borrar: docker rm -f soporte
+
+
+ENTREGA: son las versiones mas altas.
+
+Dockerfile
+.dockerignore
+requirements.txt
+requirements-dev.txt
+
+servicio/__init__.py
+servicio/esquemas_02.py
+servicio/logica_02.py
+servicio/errores_02.py
+servicio/main_02.py
+
+casos_01.py
+verificar_dockerfile_01.py
+verificar_imagen_01.py
+
+verificar_servicio_01.py
+
+Salidas por consola de cada uno de los scripts (evidencia de ejecucion):
+verificar_dockerfile_01.txt   (salida de verificar_dockerfile_01.py: 7 de 7)
+verificar_imagen_01.txt       (salida de verificar_imagen_01.py: 6 de 6)
+
+Gracias!

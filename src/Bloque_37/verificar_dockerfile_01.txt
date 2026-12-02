@@ -1,0 +1,9 @@
+PASA  DF-1 imagen base con version fija -> imagen base python:3.14-slim
+PASA  DF-2 dependencias antes del codigo -> requirements, pip install y despues el codigo
+PASA  DF-3 el servicio escucha hacia afuera -> el comando escucha en 0.0.0.0
+PASA  DF-4 usuario sin privilegios -> corre como app
+PASA  DF-5 sin secretos en la imagen -> ningun ENV ni ARG con nombre de secreto
+PASA  DF-6 .dockerignore con lo sensible -> excluye .env, .git y .venv
+PASA  DF-7 comprobacion de salud -> HEALTHCHECK declarado
+
+7 de 7 reglas cumplidas
