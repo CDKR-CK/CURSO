@@ -1,0 +1,134 @@
+PS D:\DiscoX\GIT\CURSO\src\Bloque_37> docker build --progress=plain -t chocolateria:0.1 .
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 547B 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.14-slim
+#2 DONE 1.8s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 96B done
+#3 DONE 0.0s
+
+#4 [1/6] FROM docker.io/library/python:3.14-slim@sha256:f57c4c23b985d95deea5bc5249e2f9c8a512b4cc9d5d3fd31900cbd2f5f0a604
+#4 resolve docker.io/library/python:3.14-slim@sha256:f57c4c23b985d95deea5bc5249e2f9c8a512b4cc9d5d3fd31900cbd2f5f0a604 0.0s done
+#4 ...
+
+#5 [internal] load build context
+#5 transferring context: 9.25kB done
+#5 DONE 0.1s
+
+#4 [1/6] FROM docker.io/library/python:3.14-slim@sha256:f57c4c23b985d95deea5bc5249e2f9c8a512b4cc9d5d3fd31900cbd2f5f0a604
+#4 sha256:4289ee8df4149e63b933624a15a0fc974f19ec722dd6ea21a34e6a0392c18473 248B / 248B 0.1s done
+#4 sha256:d8ff2d157126a8e681573358b140ea5a7f87ec9f16bf8ac9d161d9c706d77254 0B / 12.41MB 0.3s
+#4 sha256:80b9c2d0e69f63ff2bf7683eec5ca8d9776a0cf48d3a83ab45b0241803bc0ef5 0B / 1.29MB 0.2s
+#4 sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 0B / 29.84MB 0.2s
+#4 sha256:d8ff2d157126a8e681573358b140ea5a7f87ec9f16bf8ac9d161d9c706d77254 2.10MB / 12.41MB 0.5s
+#4 sha256:d8ff2d157126a8e681573358b140ea5a7f87ec9f16bf8ac9d161d9c706d77254 6.29MB / 12.41MB 0.6s
+#4 sha256:80b9c2d0e69f63ff2bf7683eec5ca8d9776a0cf48d3a83ab45b0241803bc0ef5 1.29MB / 1.29MB 0.5s done
+#4 sha256:d8ff2d157126a8e681573358b140ea5a7f87ec9f16bf8ac9d161d9c706d77254 9.44MB / 12.41MB 0.8s
+#4 sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 4.19MB / 29.84MB 0.6s
+#4 sha256:d8ff2d157126a8e681573358b140ea5a7f87ec9f16bf8ac9d161d9c706d77254 12.41MB / 12.41MB 0.9s done
+#4 sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 7.34MB / 29.84MB 0.8s
+#4 sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 12.58MB / 29.84MB 1.1s
+#4 sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 14.68MB / 29.84MB 1.2s
+#4 sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 16.78MB / 29.84MB 1.4s
+#4 sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 19.92MB / 29.84MB 1.7s
+#4 sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 22.02MB / 29.84MB 1.8s
+#4 sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 24.12MB / 29.84MB 2.0s
+#4 sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 26.21MB / 29.84MB 2.1s
+#4 sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 28.31MB / 29.84MB 2.3s
+#4 sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 29.84MB / 29.84MB 2.4s done
+#4 extracting sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861
+#4 extracting sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 0.9s done
+#4 extracting sha256:80b9c2d0e69f63ff2bf7683eec5ca8d9776a0cf48d3a83ab45b0241803bc0ef5
+#4 extracting sha256:80b9c2d0e69f63ff2bf7683eec5ca8d9776a0cf48d3a83ab45b0241803bc0ef5 0.1s done
+#4 DONE 3.5s
+
+#4 [1/6] FROM docker.io/library/python:3.14-slim@sha256:f57c4c23b985d95deea5bc5249e2f9c8a512b4cc9d5d3fd31900cbd2f5f0a604
+#4 extracting sha256:d8ff2d157126a8e681573358b140ea5a7f87ec9f16bf8ac9d161d9c706d77254
+#4 extracting sha256:d8ff2d157126a8e681573358b140ea5a7f87ec9f16bf8ac9d161d9c706d77254 0.5s done
+#4 DONE 4.0s
+
+#4 [1/6] FROM docker.io/library/python:3.14-slim@sha256:f57c4c23b985d95deea5bc5249e2f9c8a512b4cc9d5d3fd31900cbd2f5f0a604
+#4 extracting sha256:4289ee8df4149e63b933624a15a0fc974f19ec722dd6ea21a34e6a0392c18473 0.0s done
+#4 DONE 4.1s
+
+#6 [2/6] WORKDIR /app
+#6 DONE 0.2s
+
+#7 [3/6] COPY requirements.txt .
+#7 DONE 0.0s
+
+#8 [4/6] RUN pip install --no-cache-dir -r requirements.txt
+#8 1.568 Collecting fastapi==0.143.0 (from -r requirements.txt (line 1))
+#8 1.619   Downloading fastapi-0.143.0-py3-none-any.whl.metadata (26 kB)
+#8 1.645 Collecting uvicorn==0.54.0 (from -r requirements.txt (line 2))
+#8 1.655   Downloading uvicorn-0.54.0-py3-none-any.whl.metadata (6.6 kB)
+#8 1.758 Collecting pydantic==2.14.3 (from -r requirements.txt (line 3))
+#8 1.765   Downloading pydantic-2.14.3-py3-none-any.whl.metadata (141 kB)
+#8 1.798 Collecting starlette==1.10.0 (from -r requirements.txt (line 4))
+#8 1.807   Downloading starlette-1.10.0-py3-none-any.whl.metadata (6.6 kB)
+#8 1.826 Collecting typing-extensions>=4.8.0 (from fastapi==0.143.0->-r requirements.txt (line 1))
+#8 1.832   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+#8 1.843 Collecting typing-inspection>=0.4.2 (from fastapi==0.143.0->-r requirements.txt (line 1))
+#8 1.850   Downloading typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+#8 1.859 Collecting annotated-doc>=0.0.2 (from fastapi==0.143.0->-r requirements.txt (line 1))
+#8 1.866   Downloading annotated_doc-0.0.7-py3-none-any.whl.metadata (6.4 kB)
+#8 1.883 Collecting opentelemetry-api>=1.44.0 (from fastapi==0.143.0->-r requirements.txt (line 1))
+#8 1.892   Downloading opentelemetry_api-1.45.3-py3-none-any.whl.metadata (1.4 kB)
+#8 1.907 Collecting click>=7.0 (from uvicorn==0.54.0->-r requirements.txt (line 2))
+#8 1.914   Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+#8 1.925 Collecting h11>=0.8 (from uvicorn==0.54.0->-r requirements.txt (line 2))
+#8 1.930   Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+#8 1.940 Collecting annotated-types>=0.6.0 (from pydantic==2.14.3->-r requirements.txt (line 3))
+#8 1.947   Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+#8 2.619 Collecting pydantic-core==2.50.4 (from pydantic==2.14.3->-r requirements.txt (line 3))
+#8 2.627   Downloading pydantic_core-2.50.4-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (6.6 kB)
+#8 2.645 Collecting anyio<5,>=4.0.0 (from starlette==1.10.0->-r requirements.txt (line 4))
+#8 2.651   Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+#8 2.665 Collecting idna>=2.8 (from anyio<5,>=4.0.0->starlette==1.10.0->-r requirements.txt (line 4))
+#8 2.673   Downloading idna-3.20-py3-none-any.whl.metadata (7.2 kB)
+#8 2.690 Downloading fastapi-0.143.0-py3-none-any.whl (144 kB)
+#8 2.704 Downloading uvicorn-0.54.0-py3-none-any.whl (87 kB)
+#8 2.719 Downloading pydantic-2.14.3-py3-none-any.whl (494 kB)
+#8 2.763 Downloading starlette-1.10.0-py3-none-any.whl (80 kB)
+#8 2.777 Downloading pydantic_core-2.50.4-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.3 MB)
+#8 2.940    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.3/2.3 MB 14.2 MB/s  0:00:00
+#8 2.945 Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+#8 2.953 Downloading annotated_doc-0.0.7-py3-none-any.whl (5.3 kB)
+#8 2.963 Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+#8 2.971 Downloading click-8.5.1-py3-none-any.whl (126 kB)
+#8 2.988 Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+#8 2.996 Downloading idna-3.20-py3-none-any.whl (69 kB)
+#8 3.009 Downloading opentelemetry_api-1.45.3-py3-none-any.whl (60 kB)
+#8 3.020 Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+#8 3.030 Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+#8 3.139 Installing collected packages: typing-extensions, idna, h11, click, annotated-types, annotated-doc, uvicorn, typing-inspection, pydantic-core, opentelemetry-api, anyio, starlette, pydantic, fastapi
+#8 4.157
+#8 4.159 Successfully installed annotated-doc-0.0.7 annotated-types-0.8.0 anyio-4.16.0 click-8.5.1 fastapi-0.143.0 h11-0.16.0 idna-3.20 opentelemetry-api-1.45.3 pydantic-2.14.3 pydantic-core-2.50.4 starlette-1.10.0 typing-extensions-4.16.0 typing-inspection-0.4.5 uvicorn-0.54.0
+#8 4.159 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#8 4.160
+#8 4.160 [notice] A new release of pip is available: 26.2.2 -> 26.3
+#8 4.160 [notice] To update, run: pip install --upgrade pip
+#8 DONE 4.3s
+
+#9 [5/6] COPY servicio/ servicio/
+#9 DONE 0.1s
+
+#10 [6/6] RUN useradd --create-home --uid 10001 app
+#10 DONE 0.3s
+
+#11 exporting to image
+#11 exporting layers
+#11 exporting layers 0.7s done
+#11 exporting manifest sha256:4e7020b3150428dbbc5b334dc64410a90a70bc289301be3145616ad8c4a080ce 0.0s done
+#11 exporting config sha256:68b6dcb6456b9113eb28fbfdc4a589a1cc412805531388e0076b3475fb8ce213 0.0s done
+#11 exporting attestation manifest sha256:e239a128bde5130c56437511101cc59dde109309f0625b84098a4a8039eade38 0.0s done
+#11 exporting manifest list sha256:30e15c1a7f4422b3695ee9dc5177ba866037ecf280e93ea25491931595c66aa4 0.0s done
+#11 naming to docker.io/library/chocolateria:0.1 done
+#11 unpacking to docker.io/library/chocolateria:0.1
+#11 unpacking to docker.io/library/chocolateria:0.1 0.4s done
+#11 DONE 1.2s

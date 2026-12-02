@@ -1,0 +1,10 @@
+PASA  ENT-1 composicion con dos servicios -> servicios ['api', 'interfaz'] con depends_on
+PASA  ENT-2 README con las secciones -> las 6 secciones estan
+PASA  ENT-3 variables explicadas -> el README explica ['GEMINI_API_KEY', 'ENTORNO']
+PASA  ENT-4 archivos citados existen -> existen los 9 archivos que cita
+PASA  ENT-5 puertos documentados -> el README documenta los puertos ['8000', '8080']
+FALLA ENT-6 verificacion cruzada registrada -> VC-1 sin resultado PASA o FALLA; VC-2 sin resultado PASA o FALLA; VC-3 sin resultado PASA o FALLA; VC-4 sin resultado PASA o FALLA; VC-5 sin resultado PASA o FALLA; VC-6 sin resultado PASA o FALLA; sin hallazgos ni la frase 'Sin hallazgos'
+FALLA ENT-7 sin secretos -> 4 de 5 comprobaciones cumplidas
+
+5 de 7 comprobaciones cumplidas
+

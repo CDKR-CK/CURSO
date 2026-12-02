@@ -1,0 +1,83 @@
+Estimados,
+
+Bloque 38: composicion de servicios con Docker Compose y secretos fuera de la imagen
+de la CHOCOLATERIA CK. La verificacion cruzada con un par no se realizo:
+docs/verificacion_cruzada.md queda como plantilla sin completar.
+
+La solucion tiene dos servicios (compose.yaml, proyecto "chocolateria"):
+  api       -> imagen chocolateria/api:0.2, construida desde esta carpeta (Dockerfile),
+               servicio FastAPI del Bloque 37 (servicio/main_03.py), puerto 8000.
+  interfaz  -> imagen chocolateria/interfaz:0.1, construida desde interfaz/ (su propio
+               Dockerfile, requirements.txt y .dockerignore), pagina web minima que llama
+               a la API por la red de Compose (http://api:8000), puerto 8080.
+La interfaz arranca solo cuando la API esta sana (depends_on con service_healthy y
+HEALTHCHECK en los dos Dockerfiles). Ambas imagenes usan python:3.14-slim y el usuario
+sin privilegios app (uid 10001).
+
+Secretos: la imagen se construye sin ninguno. GEMINI_API_KEY (secreto) y ENTORNO
+(configuracion) se leen al arrancar del .env de la raiz del repositorio (env_file); servicio/config.py los lee solo cuando
+se necesitan, y /salud informa si hay clave sin mostrarla. El .env esta en .gitignore y en
+.dockerignore; lo que se sube es .env.example, con los nombres y sin valores.
+
+Los archivos van versionados y se importan entre si con su version (main_03 usa config,
+logica_02, errores_02 y esquemas_02; verificar_stack usa casos_01).
+Todos los comandos se ejecutan desde esta carpeta (Bloque_38). El procedimiento completo de
+arranque, comprobacion y apagado esta en README.md.
+
+Configurar:         la clave va en el .env de la raiz del repositorio (../../.env),
+                    que compose.yaml lee con env_file; no se copia a esta carpeta
+Validar:            docker compose config --quiet
+Arrancar:           docker compose up -d --build
+Estado:             docker compose ps
+Detener:            docker compose down
+
+Verificar Dockerfiles: python verificar_dockerfile_01.py
+                       python verificar_dockerfile_01.py interfaz/Dockerfile
+Verificar secretos:    python buscar_secretos.py chocolateria/api:0.2
+Verificar composicion: python verificar_stack.py        (levanta, prueba y apaga)
+Verificar entrega:     python verificar_entrega.py
+
+
+ENTREGA: son las versiones mas altas.
+
+compose.yaml
+Dockerfile
+.dockerignore
+.env.example
+requirements.txt
+requirements-dev.txt
+README.md
+
+interfaz/Dockerfile
+interfaz/.dockerignore
+interfaz/requirements.txt
+interfaz/main.py
+
+servicio/__init__.py
+servicio/config.py
+servicio/esquemas_02.py
+servicio/logica_02.py
+servicio/errores_02.py
+servicio/main_03.py
+
+docs/verificacion_cruzada.md
+
+casos_01.py
+verificar_dockerfile_01.py
+buscar_secretos.py
+verificar_stack.py
+verificar_entrega.py
+
+Salidas por consola de cada uno de los scripts (evidencia de ejecucion):
+verificar_dockerfile_01.txt   (salida de verificar_dockerfile_01.py: 7 de 7 en cada Dockerfile)
+verificar_stack.txt           (salida de verificar_stack.py: 7 de 7)
+buscar_secretos.txt           (salida de buscar_secretos.py: 4 de 5)
+verificar_entrega.txt         (salida de verificar_entrega.py: 5 de 7)
+
+Resultados que fallan a proposito:
+SEC-1 y ENT-7: "zzz Docker.txt" (notas de trabajo, no forma parte de la entrega) contiene
+               una clave falsa de ejemplo (clave-falsa-123) para comprobar que
+               buscar_secretos.py la detecta. La detecta y oculta su valor.
+ENT-6:         no se hizo la verificacion cruzada, asi que el registro no tiene resultados.
+
+Gracias!

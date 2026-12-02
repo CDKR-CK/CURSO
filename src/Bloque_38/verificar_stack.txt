@@ -1,0 +1,11 @@
+PS D:\DiscoX\GIT\CURSO\src\Bloque_38> python verificar_stack.py
+PASA  STK-1 compose.yaml valido -> compose.yaml es valido
+PASA  STK-2 los servicios arrancan -> docker compose up --wait termino sin errores
+PASA  STK-3 todos los servicios sanos -> servicios: {'api': 'healthy', 'interfaz': 'healthy'}
+PASA  STK-4 la API responde -> GET http://127.0.0.1:8000/salud -> {'estado': 'ok', 'entorno': 'desarrollo', 'modelo': 'configurado'}
+PASA  STK-5 la interfaz llega a la API -> estado 200: {"respuesta":"Despachos: tardan 2 días hábiles en la Región
+PASA  STK-6 la tabla de casos pasa -> 15 de 15 casos en la API
+PASA  STK-7 se apaga sin dejar restos -> no queda ningun contenedor del proyecto
+
+7 de 7 comprobaciones cumplidas
+

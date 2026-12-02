@@ -1,0 +1,164 @@
+COMANDOS DOCKER - BLOQUE 37 (en orden de uso)
+Ejecutar desde la carpeta Bloque_37, con Docker Desktop en "Engine running".
+
+
+IMAGEN Y CONTENEDOR
+
+   Dockerfile -> (docker build) -> IMAGEN -> (docker run) -> CONTENEDOR
+
+   IMAGEN: paquete cerrado y de solo lectura con el sistema base, Python 3.14, las librerias
+   y el codigo de servicio/. No se ejecuta: se guarda y se copia. Es inmutable; si cambia
+   el codigo o el Dockerfile, se construye una imagen nueva. Se crea con "docker build"
+   y se lista con "docker images" (en Docker Desktop: pestana Images).
+   Analogia del curso: el plato preparado y congelado.
+
+   CONTENEDOR: una imagen en ejecucion, un proceso aislado que nace de la imagen.
+   De una misma imagen se pueden crear muchos contenedores. Lo que se escribe dentro de
+   uno se pierde al eliminarlo, y eliminarlo no borra la imagen. Se crea con "docker run"
+   y se lista con "docker ps -a" (en Docker Desktop: pestana Containers).
+   Analogia del curso: el plato servido en la mesa.
+
+NOMBRES: "chocolateria" Y "soporte"
+
+   chocolateria:0.1 -> nombre de la IMAGEN. "chocolateria" es el nombre y "0.1" la etiqueta
+                       (version). Se define con "docker build -t chocolateria:0.1 .".
+                       Sin etiqueta, Docker pone ":latest", que no indica que version es.
+                       Para una version nueva: chocolateria:0.2, chocolateria:0.3, etc.
+
+   soporte          -> nombre del CONTENEDOR. Se define con "docker run --name soporte ...".
+                       No lleva version: es solo un nombre para referirse a el en
+                       docker ps, logs, exec, stop y rm (en vez de su ID, ej. 816e7e503a20).
+                       Viene del ejemplo del curso ("asistente de soporte"); puede ser
+                       cualquier nombre, incluso "chocolateria", porque Docker guarda
+                       imagenes y contenedores por separado.
+
+   En "docker ps" se ven ambos en la misma fila: IMAGE = chocolateria:0.1, NAMES = soporte.
+   El verificador verificar_imagen_01.py crea su propio contenedor, "verificacion-imagen",
+   de la misma imagen, y lo elimina al terminar.
+
+
+1) Ver los contenedores existentes, en marcha o detenidos.
+   Sirve para saber si quedo un "soporte" de una prueba anterior.
+
+docker ps -a
+
+
+2) Eliminar el contenedor "soporte" si existe (-f lo fuerza aunque este en marcha).
+   Libera el nombre y el puerto 8000. Si no existe, solo avisa y no pasa nada.
+
+docker rm -f soporte
+
+
+3) Construir la imagen a partir del Dockerfile de esta carpeta (el punto final).
+   -t le pone nombre:etiqueta (chocolateria:0.1); --progress=plain muestra cada paso en texto.
+
+   Debes colocarte en la carpeta correspondiente primero
+   (si no, falla con "open Dockerfile: no such file or directory"):
+
+Set-Location D:\DiscoX\GIT\CURSO\src\Bloque_37
+
+docker build --progress=plain -t chocolateria:0.1 .
+
+   Comprueba que la imagen existe con:
+
+docker images chocolateria
+
+
+4) Crear y arrancar un contenedor de esa imagen.
+   -d en segundo plano, --name le da el nombre "soporte",
+   -p 8000:8000 conecta el puerto 8000 del PC con el 8000 del contenedor.
+   El puerto 8000 debe estar libre (detener antes el uvicorn local si esta en marcha).
+
+docker run -d --name soporte -p 8000:8000 chocolateria:0.1
+
+
+5) Ver los contenedores en marcha y su estado de salud.
+   Al principio dice "health: starting"; a los pocos segundos debe decir "healthy".
+
+docker ps
+
+
+6) Ejecutar "id" dentro del contenedor: muestra con que usuario corre el servicio.
+   Debe decir uid=10001(app), no root (uid=0).
+
+docker exec soporte id
+
+
+7) Listar la carpeta de trabajo /app dentro del contenedor (-a incluye ocultos).
+   Solo deben aparecer requirements.txt y servicio: nada de .env ni .git.
+
+docker exec soporte ls -a /app
+
+
+8) Conectarse al servicio mientras el contenedor esta en marcha.
+
+   a) Navegador (solo peticiones GET al escribir la direccion):
+
+http://127.0.0.1:8000/docs                 (documentacion interactiva: "Try it out" prueba cada endpoint, incluido POST /consulta)
+http://127.0.0.1:8000/salud                (debe responder {"estado":"ok"})
+http://127.0.0.1:8000/pedidos/CH-1001      (estado del pedido simulado)
+http://127.0.0.1:8000/pedidos/ABC          (error 422: formato de pedido invalido)
+
+   b) PowerShell:
+
+Invoke-RestMethod http://127.0.0.1:8000/salud
+
+Invoke-RestMethod http://127.0.0.1:8000/pedidos/CH-1001
+
+Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8000/consulta -ContentType 'application/json' -Body '{"pregunta":"¿Cuánto demora el despacho?"}'
+
+   c) Ver lo que el servicio escribio (peticiones recibidas y errores):
+
+docker logs soporte
+
+
+9) Detener el contenedor (apaga el servicio, pero el contenedor sigue existiendo).
+
+docker stop soporte
+
+
+10) Eliminar el contenedor detenido. La imagen chocolateria:0.1 no se borra.
+
+docker rm soporte
+
+
+11) Confirmar la limpieza: "soporte" ya no debe aparecer en la lista.
+
+docker ps -a
+
+
+12) (Opcional) Borrar la imagen chocolateria:0.1 (rmi = remove image).
+    Solo cuando ya no la necesites: sin ella no funcionan "docker run" ni verificar_imagen_01.py,
+    y hay que reconstruirla con el paso 3. Libera unos 204 MB.
+    Antes debe estar eliminado todo contenedor creado desde ella (pasos 9 a 11);
+    si no, Docker responde "image is being used by ... container".
+
+docker rmi chocolateria:0.1
+
+    Comprueba que ya no existe (solo debe aparecer la linea de encabezados):
+
+docker images chocolateria
+
+    La imagen base python:3.14-slim no aparece como imagen aparte: sus capas van dentro
+    de chocolateria:0.1 y se liberan al borrarla. La proxima construccion la vuelve a descargar.
+
+
+
+
+
+AGREGAR esto donde corresponda: GOOGLE_API_KEY
+
+docker run -d --name soporte -p 8000:8000 GEMINI_API_KEY=clave-falsa-123 -e ENTORNO=produccion chocolateria:0.1
+
+docker run -d --name soporte -p 8000:8000 --env-file D:\DiscoX\GIT\CURSO\.env chocolateria:0.1
+
+docker run -d --name soporte -p 8000:8000 -e GEMINI_API_KEY chocolateria:0.1
+
+docker inspect
+
+Valida la composición con "docker compose config --quiet" y confirma que no imprime nada.
+
+Levanta la solución con "docker compose up -d --build" y confirma con "docker compose ps" que todos los servicios están sanos.
+
+
+
