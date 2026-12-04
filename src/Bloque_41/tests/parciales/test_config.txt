@@ -1,0 +1,22 @@
+============================= test session starts =============================
+platform win32 -- Python 3.14.10, pytest-9.2.0, pluggy-1.7.0 -- D:\DiscoX\GIT\CURSO\venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: D:\DiscoX\GIT\CURSO\src\Bloque_41
+plugins: anyio-4.16.0, langsmith-0.14.17
+collecting ... collected 7 items
+
+tests/parciales/test_config.py::test_entorno_por_omision_es_desarrollo PASSED [ 14%]
+tests/parciales/test_config.py::test_entorno_toma_el_valor_de_la_variable PASSED [ 28%]
+tests/parciales/test_config.py::test_sin_clave_el_modelo_no_esta_configurado PASSED [ 42%]
+tests/parciales/test_config.py::test_con_clave_el_modelo_esta_configurado PASSED [ 57%]
+tests/parciales/test_config.py::test_clave_vacia_cuenta_como_ausente PASSED [ 71%]
+tests/parciales/test_config.py::test_sin_clave_pedirla_falla_nombrando_la_variable PASSED [ 85%]
+tests/parciales/test_config.py::test_contrato_la_clave_es_un_texto_y_no_se_filtra_al_error PASSED [100%]
+
+============================== warnings summary ===============================
+..\..\venv\Lib\site-packages\langsmith\_internal\_beta_decorator.py:92: 13 warnings
+  D:\DiscoX\GIT\CURSO\venv\Lib\site-packages\langsmith\_internal\_beta_decorator.py:92: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+    if asyncio.iscoroutinefunction(func):
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================= 7 passed, 13 warnings in 0.03s ========================

@@ -1,0 +1,20 @@
+============================= test session starts =============================
+platform win32 -- Python 3.14.10, pytest-9.2.0, pluggy-1.7.0 -- D:\DiscoX\GIT\CURSO\venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: D:\DiscoX\GIT\CURSO\src\Bloque_41
+plugins: anyio-4.16.0, langsmith-0.14.17
+collecting ... collected 5 items
+
+tests/parciales/test_contratos.py::test_un_fragmento_correcto_cumple_el_contrato PASSED [ 20%]
+tests/parciales/test_contratos.py::test_un_campo_con_otro_nombre_nombra_al_componente PASSED [ 40%]
+tests/parciales/test_contratos.py::test_el_mensaje_no_incluye_el_contenido_recibido PASSED [ 60%]
+tests/parciales/test_contratos.py::test_la_cadena_rechaza_un_recuperador_con_otro_contrato PASSED [ 80%]
+tests/parciales/test_contratos.py::test_la_cadena_rechaza_un_modelo_que_devuelve_un_objeto PASSED [100%]
+
+============================== warnings summary ===============================
+..\..\venv\Lib\site-packages\langsmith\_internal\_beta_decorator.py:92: 13 warnings
+  D:\DiscoX\GIT\CURSO\venv\Lib\site-packages\langsmith\_internal\_beta_decorator.py:92: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+    if asyncio.iscoroutinefunction(func):
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================= 5 passed, 13 warnings in 0.03s ========================

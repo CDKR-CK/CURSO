@@ -1,0 +1,42 @@
+defecto en servicio/config.py: 'if not clave:' -> 'if False:'
+DETECTADO: fallan 2 prueba(s) de tests/parciales/test_config.py
+   test_sin_clave_pedirla_falla_nombrando_la_variable
+   test_contrato_la_clave_es_un_texto_y_no_se_filtra_al_error
+
+defecto en servicio/cadena.py: '"texto": e[' -> '"contenido": e['
+DETECTADO: fallan 3 prueba(s) de tests/parciales/test_recuperar.py
+   test_devolucion_trae_el_documento_de_devoluciones
+   test_despacho_trae_el_documento_de_despachos
+   test_contrato_cada_fragmento_tiene_fuente_y_texto
+
+defecto en servicio/cadena.py: '{contexto}' -> ''
+DETECTADO: fallan 2 prueba(s) de tests/parciales/test_prompt.py
+   test_el_prompt_incluye_la_pregunta_y_el_contexto
+   test_varios_fragmentos_van_uno_por_linea
+
+defecto en servicio/cadena.py: 'return lineas[0]' -> 'return {"respuesta": lineas[0]}'
+DETECTADO: fallan 2 prueba(s) de tests/parciales/test_modelo.py
+   test_responde_con_lo_que_dice_el_contexto
+   test_contrato_devuelve_un_texto
+
+defecto en servicio/cadena.py: 'if etiqueta not in fuentes:' -> 'if True:'
+DETECTADO: fallan 1 prueba(s) de tests/parciales/test_empaquetar.py
+   test_no_repite_fuentes
+
+defecto en servicio/logica.py: 'return PEDIDOS.get(pedido_id)' -> 'return PEDIDOS.get(pedido_id, "desconocido")'
+DETECTADO: fallan 2 prueba(s) de tests/parciales/test_envios.py
+   test_pedido_inexistente_devuelve_none
+   test_no_corrige_identificadores_mal_escritos
+
+# Defectos adicionales (Como se prueba, punto 3)
+defecto en servicio/config.py: '"ENTORNO", "desarrollo"' -> '"ENTORNO", "produccion"'
+DETECTADO: fallan 1 prueba(s) de tests/parciales/test_config.py
+   test_entorno_por_omision_es_desarrollo
+
+defecto en servicio/cadena.py: '][:K]' -> ']'
+DETECTADO: fallan 1 prueba(s) de tests/parciales/test_recuperar.py
+   test_trae_como_maximo_k_documentos
+
+defecto en servicio/cadena.py: 'consulta = _normalizar(pregunta)' -> 'consulta = pregunta.lower()'
+DETECTADO: fallan 1 prueba(s) de tests/parciales/test_recuperar.py
+   test_no_distingue_mayusculas_ni_tildes

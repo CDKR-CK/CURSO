@@ -1,0 +1,51 @@
+# Plan de pruebas parciales
+
+| Componente | Entrada | Salida | Doble | Archivo | Defecto introducido | Detectado |
+|---|---|---|---|---|---|---|
+| recuperar | pregunta (texto) | lista de hasta 3 {fuente, texto} | ninguno: corpus de la Chocolatería | tests/parciales/test_recuperar.py | clave "texto" renombrada a "contenido" | sí |
+| construir_prompt | pregunta y fragmentos | texto del prompt: INSTRUCCION y una línea por documento con su [docN] | fragmentos escritos a mano | tests/parciales/test_prompt.py | el prompt pierde el contexto | sí |
+| generar (modelo) | texto del prompt | texto de la respuesta: la primera línea, o todas si la instrucción pide "todo el contexto" | modelo simulado | tests/parciales/test_modelo.py | devuelve un diccionario en lugar de un texto | sí |
+| empaquetar | texto y fragmentos | pareja (texto, fuentes [docN] sin repetir) | fragmentos escritos a mano | tests/parciales/test_empaquetar.py | repite las fuentes | sí |
+| configuración | variables de entorno | entorno, clave, estado del modelo | monkeypatch con valores falsos | tests/parciales/test_config.py | pedir la clave sin ella ya no falla | sí |
+| estado de pedidos (estado_pedido) | identificador de pedido (CH-0000) | texto o None | ninguno: datos simulados | tests/parciales/test_envios.py | un pedido inexistente devuelve "desconocido" | sí |
+
+En el Bloque 41 se agregó la elección del modelo y su respaldo (`servicio/respaldo.py`), probada en `tests/parciales/test_respaldo.py`. No es un componente nuevo del plan: es la pieza `generar` con tres implementaciones (simulado, respaldo y real) que cumplen el mismo contrato.
+
+## Pruebas por archivo
+
+| Archivo | Pruebas | Agregadas en los Bloques 40 y 41 |
+|---|---|---|
+| test_recuperar.py | 8 | `test_entrega_trae_el_documento_de_despachos` (iteración 1), `test_leche_trae_el_documento_de_alergenos` (iteración 4) |
+| test_prompt.py | 4 | — |
+| test_modelo.py | 4 | `test_con_la_instruccion_de_todo_el_contexto_junta_las_lineas` (iteración 2) |
+| test_empaquetar.py | 4 | — |
+| test_config.py | 7 | — |
+| test_envios.py | 5 | — |
+| test_cadena.py | 4 | `test_una_pregunta_compuesta_recibe_las_dos_respuestas` (iteración 2) |
+| test_contratos.py | 5 | — |
+| test_respaldo.py | 16 pasan y 3 omitidas | Bloque 41, archivo nuevo: 6 de elección del modelo, 9 de contrato (3 por implementación; las 3 del modelo real se omiten) y 4 de salud y error 503 |
+| **Total** | **57 pasan y 3 omitidas** | 4 en el Bloque 40 y 19 en el Bloque 41 |
+
+`verificar_parciales.py` cuenta 32: solo las de los 6 archivos de componentes del plan, sin `test_cadena.py` ni `test_contratos.py`.
+
+## Cómo repetir cada defecto
+
+Desde la raíz del bloque, con el entorno virtual activo. El resultado completo está en `verificar_defectos.txt`.
+
+| Componente | Comando | Resultado |
+|---|---|---|
+| recuperar | `python verificar_defectos.py servicio/cadena.py '"texto": e[' '"contenido": e[' tests/parciales/test_recuperar.py` | DETECTADO: fallan 3 |
+| construir_prompt | `python verificar_defectos.py servicio/cadena.py '{contexto}' '' tests/parciales/test_prompt.py` | DETECTADO: fallan 2 |
+| generar (modelo) | `python verificar_defectos.py servicio/cadena.py 'return lineas[0]' 'return {"respuesta": lineas[0]}' tests/parciales/test_modelo.py` | DETECTADO: fallan 2 |
+| empaquetar | `python verificar_defectos.py servicio/cadena.py 'if etiqueta not in fuentes:' 'if True:' tests/parciales/test_empaquetar.py` | DETECTADO: fallan 1 |
+| configuración | `python verificar_defectos.py servicio/config.py 'if not clave:' 'if False:' tests/parciales/test_config.py` | DETECTADO: fallan 2 |
+| estado de pedidos | `python verificar_defectos.py servicio/logica.py 'return PEDIDOS.get(pedido_id)' 'return PEDIDOS.get(pedido_id, "desconocido")' tests/parciales/test_envios.py` | DETECTADO: fallan 2 |
+| configuración (defecto adicional) | `python verificar_defectos.py servicio/config.py '"ENTORNO", "desarrollo"' '"ENTORNO", "produccion"' tests/parciales/test_config.py` | DETECTADO: fallan 1 |
+| recuperar (defecto adicional: sin límite K) | `python verificar_defectos.py servicio/cadena.py '][:K]' ']' tests/parciales/test_recuperar.py` | DETECTADO: fallan 1 |
+| recuperar (defecto adicional: no quita tildes) | `python verificar_defectos.py servicio/cadena.py 'consulta = _normalizar(pregunta)' 'consulta = pregunta.lower()' tests/parciales/test_recuperar.py` | DETECTADO: fallan 1 |
+
+## Notas
+
+- La cadena usa el corpus de la Chocolatería CK (doc1 a doc10, en `servicio/cadena.py`) y responde citando [docN], como el servicio del Bloque 38.
+- El estado de envíos de esta solución es `estado_pedido` en `servicio/logica.py`, con los pedidos de la Chocolatería (CH-1001 y CH-1002); sus pruebas están en `test_envios.py`.
+- En el Bloque 40 el comando del defecto del modelo cambió: `generar` tiene ahora dos ramas, y el defecto rompe la rama de "primera línea".

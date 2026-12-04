@@ -1,0 +1,19 @@
+============================= test session starts =============================
+platform win32 -- Python 3.14.10, pytest-9.2.0, pluggy-1.7.0 -- D:\DiscoX\GIT\CURSO\venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: D:\DiscoX\GIT\CURSO\src\Bloque_41
+plugins: anyio-4.16.0, langsmith-0.14.17
+collecting ... collected 4 items
+
+tests/parciales/test_prompt.py::test_el_prompt_incluye_la_pregunta_y_el_contexto PASSED [ 25%]
+tests/parciales/test_prompt.py::test_varios_fragmentos_van_uno_por_linea PASSED [ 50%]
+tests/parciales/test_prompt.py::test_contexto_vacio_deja_la_etiqueta_sin_lineas PASSED [ 75%]
+tests/parciales/test_prompt.py::test_contrato_el_prompt_es_un_texto PASSED [100%]
+
+============================== warnings summary ===============================
+..\..\venv\Lib\site-packages\langsmith\_internal\_beta_decorator.py:92: 13 warnings
+  D:\DiscoX\GIT\CURSO\venv\Lib\site-packages\langsmith\_internal\_beta_decorator.py:92: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+    if asyncio.iscoroutinefunction(func):
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================= 4 passed, 13 warnings in 0.03s ========================

@@ -1,0 +1,31 @@
+name: chocolateria
+
+services:
+  api:
+    build: .
+    image: chocolateria/api:0.4
+    # Las variables (GEMINI_API_KEY y, opcional, ENTORNO) se leen del .env de la raiz
+    # del repositorio. Si el archivo no existe, la API arranca igual y /salud dice
+    # "sin clave"; si falta ENTORNO, el servicio usa "desarrollo".
+    env_file:
+      - path: ../../.env
+        required: false
+    # Configuracion del modelo (no son secretos). ":-" usa el valor de la terminal
+    # y, si no existe, el que sigue. Por omision: modelo simulado y respaldo apagado.
+    # GEMINI_API_KEY no se repite aqui: llega solo desde el .env (env_file).
+    environment:
+      MODELO: ${MODELO:-simulado}
+      PERMITIR_RESPALDO: ${PERMITIR_RESPALDO:-0}
+    ports:
+      - "8000:8000"
+
+  interfaz:
+    build: ./interfaz
+    image: chocolateria/interfaz:0.1
+    environment:
+      API_URL: http://api:8000
+    ports:
+      - "8080:8000"
+    depends_on:
+      api:
+        condition: service_healthy

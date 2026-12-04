@@ -1,0 +1,63 @@
+Casos provocados sobre COPIAS del registro (docs/registro_ejecucion.md no se modifica).
+REG-3 falla en todos mientras el codigo del Bloque 41 no este confirmado en git.
+
+=== Caso 0: registro actual, sin cambios ===
+PASA  REG-1 estructura del registro -> zona automática y tres secciones manuales
+PASA  REG-2 secciones manuales escritas -> las tres secciones están escritas
+FALLA REG-3 commit vigente -> se ejecutó con cambios sin confirmar
+PASA  REG-4 cifras coherentes con la tabla -> 14 de 14; 57 pruebas pasan
+PASA  REG-5 respaldos declarados -> 'Modelo' con respaldo, declarado en el registro
+PASA  REG-6 sin secretos -> ningún valor con forma de secreto
+
+5 de 6 comprobaciones cumplidas
+
+=== Caso 1: dos secciones manuales quedan con [COMPLETAR] (REG-2) ===
+PASA  REG-1 estructura del registro -> zona automática y tres secciones manuales
+FALLA REG-2 secciones manuales escritas -> 'Qué se observó' sigue sin completar; 'Siguiente paso' sigue sin completar
+FALLA REG-3 commit vigente -> se ejecutó con cambios sin confirmar
+PASA  REG-4 cifras coherentes con la tabla -> 14 de 14; 57 pruebas pasan
+PASA  REG-5 respaldos declarados -> 'Modelo' con respaldo, declarado en el registro
+PASA  REG-6 sin secretos -> ningún valor con forma de secreto
+
+4 de 6 comprobaciones cumplidas
+
+=== Caso 2: se edita a mano una fila de la tabla de resultados (REG-4) ===
+PASA  REG-1 estructura del registro -> zona automática y tres secciones manuales
+PASA  REG-2 secciones manuales escritas -> las tres secciones están escritas
+FALLA REG-3 commit vigente -> se ejecutó con cambios sin confirmar
+FALLA REG-4 cifras coherentes con la tabla -> la tabla suma 13 de 14, la cifra dice 14 de 14
+PASA  REG-5 respaldos declarados -> 'Modelo' con respaldo, declarado en el registro
+PASA  REG-6 sin secretos -> ningún valor con forma de secreto
+
+4 de 6 comprobaciones cumplidas
+
+=== Caso 3: 'Qué no se probó' desactualizado, no nombra el respaldo (REG-5) ===
+PASA  REG-1 estructura del registro -> zona automática y tres secciones manuales
+PASA  REG-2 secciones manuales escritas -> las tres secciones están escritas
+FALLA REG-3 commit vigente -> se ejecutó con cambios sin confirmar
+PASA  REG-4 cifras coherentes con la tabla -> 14 de 14; 57 pruebas pasan
+FALLA REG-5 respaldos declarados -> 'Modelo' corrió con respaldo y 'Qué no se probó' no nombra ['respaldo']
+PASA  REG-6 sin secretos -> ningún valor con forma de secreto
+
+4 de 6 comprobaciones cumplidas
+
+=== Caso 4: valor inventado con forma NOMBRE_KEY=valor en el siguiente paso (REG-6) ===
+PASA  REG-1 estructura del registro -> zona automática y tres secciones manuales
+PASA  REG-2 secciones manuales escritas -> las tres secciones están escritas
+FALLA REG-3 commit vigente -> se ejecutó con cambios sin confirmar
+PASA  REG-4 cifras coherentes con la tabla -> 14 de 14; 57 pruebas pasan
+PASA  REG-5 respaldos declarados -> 'Modelo' con respaldo, declarado en el registro
+FALLA REG-6 sin secretos -> el registro tiene forma de secreto
+
+4 de 6 comprobaciones cumplidas
+
+=== Caso 5: se borran las marcas de la zona automática (REG-1) ===
+FALLA REG-1 estructura del registro -> faltan las marcas AUTO:INICIO / AUTO:FIN
+PASA  REG-2 secciones manuales escritas -> las tres secciones están escritas
+FALLA REG-3 commit vigente -> se ejecutó con cambios sin confirmar
+PASA  REG-4 cifras coherentes con la tabla -> 14 de 14; 57 pruebas pasan
+PASA  REG-5 respaldos declarados -> 'Modelo' con respaldo, declarado en el registro
+PASA  REG-6 sin secretos -> ningún valor con forma de secreto
+
+4 de 6 comprobaciones cumplidas
+

@@ -1,0 +1,38 @@
+============================= test session starts =============================
+platform win32 -- Python 3.14.10, pytest-9.2.0, pluggy-1.7.0 -- D:\DiscoX\GIT\CURSO\venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: D:\DiscoX\GIT\CURSO\src\Bloque_41
+plugins: anyio-4.16.0, langsmith-0.14.17
+collecting ... collected 19 items
+
+tests/parciales/test_respaldo.py::test_por_omision_atiende_el_modelo_simulado PASSED [  5%]
+tests/parciales/test_respaldo.py::test_modelo_real_sin_clave_y_sin_permiso_falla_a_la_vista PASSED [ 10%]
+tests/parciales/test_respaldo.py::test_el_respaldo_solo_entra_si_alguien_lo_permite PASSED [ 15%]
+tests/parciales/test_respaldo.py::test_permitir_el_respaldo_no_afecta_si_no_se_pide_el_real PASSED [ 21%]
+tests/parciales/test_respaldo.py::test_con_clave_pero_sin_cliente_integrado_sigue_sin_estar_listo PASSED [ 26%]
+tests/parciales/test_respaldo.py::test_con_cliente_integrado_y_clave_atiende_el_real PASSED [ 31%]
+tests/parciales/test_respaldo.py::test_contrato_devuelve_un_texto[simulado] PASSED [ 36%]
+tests/parciales/test_respaldo.py::test_contrato_devuelve_un_texto[respaldo] PASSED [ 42%]
+tests/parciales/test_respaldo.py::test_contrato_devuelve_un_texto[real] SKIPPED [ 47%]
+tests/parciales/test_respaldo.py::test_contrato_sin_contexto_dice_que_no_sabe[simulado] PASSED [ 52%]
+tests/parciales/test_respaldo.py::test_contrato_sin_contexto_dice_que_no_sabe[respaldo] PASSED [ 57%]
+tests/parciales/test_respaldo.py::test_contrato_sin_contexto_dice_que_no_sabe[real] SKIPPED [ 63%]
+tests/parciales/test_respaldo.py::test_contrato_tiene_un_nombre_que_se_puede_mostrar[simulado] PASSED [ 68%]
+tests/parciales/test_respaldo.py::test_contrato_tiene_un_nombre_que_se_puede_mostrar[respaldo] PASSED [ 73%]
+tests/parciales/test_respaldo.py::test_contrato_tiene_un_nombre_que_se_puede_mostrar[real] SKIPPED [ 78%]
+tests/parciales/test_respaldo.py::test_salud_dice_que_modelo_atiende PASSED [ 84%]
+tests/parciales/test_respaldo.py::test_salud_marca_el_respaldo_cuando_atiende PASSED [ 89%]
+tests/parciales/test_respaldo.py::test_salud_falla_con_503_si_no_hay_modelo_ni_permiso PASSED [ 94%]
+tests/parciales/test_respaldo.py::test_consultar_sin_modelo_ni_permiso_responde_503_claro PASSED [100%]
+
+============================== warnings summary ===============================
+..\..\venv\Lib\site-packages\langsmith\_internal\_beta_decorator.py:92: 13 warnings
+  D:\DiscoX\GIT\CURSO\venv\Lib\site-packages\langsmith\_internal\_beta_decorator.py:92: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+    if asyncio.iscoroutinefunction(func):
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+SKIPPED [1] tests\parciales\test_respaldo.py:109: modelo real no disponible: falta GEMINI_API_KEY
+SKIPPED [1] tests\parciales\test_respaldo.py:114: modelo real no disponible: falta GEMINI_API_KEY
+SKIPPED [1] tests\parciales\test_respaldo.py:119: modelo real no disponible: falta GEMINI_API_KEY
+================= 16 passed, 3 skipped, 13 warnings in 0.30s ==================

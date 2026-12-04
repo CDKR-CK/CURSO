@@ -1,0 +1,124 @@
+Estimados,
+
+Bloque 41: registro de la evidencia de la ejecucion completa, con componente de
+respaldo del modelo, de la CHOCOLATERIA CK.
+
+La solucion completa corre en Docker Compose (compose.yaml, proyecto "chocolateria"):
+  api       -> imagen chocolateria/api:0.4, construida desde esta carpeta (Dockerfile),
+               servicio FastAPI (servicio/main.py), puerto 8000.
+  interfaz  -> imagen chocolateria/interfaz:0.1, construida desde interfaz/, pagina web
+               que llama a la API por la red de Compose (http://api:8000), puerto 8080.
+
+Piezas de la solucion:
+  Interfaz web y API      real
+  Recuperacion            simulada a proposito (corpus doc1 a doc10 en servicio/cadena.py)
+  Datos de pedidos        simulados a proposito (PEDIDOS en servicio/logica.py)
+  Modelo (Gemini)         incompleto: el cliente no esta integrado. Se reemplaza con
+                          ModeloRespaldo (servicio/respaldo.py), solo si se permite.
+Ninguna parte llama a Gemini. El .env tiene la clave (/salud dice "modelo: configurado"),
+pero nunca se usa ni se muestra.
+
+El respaldo (41-02) cumple las cinco reglas:
+  1. Mismo contrato: generar(prompt) devuelve un texto; sin contexto, SIN_INFORMACION.
+  2. Se activa a proposito: MODELO=real y PERMITIR_RESPALDO=1 (por omision, simulado y 0).
+  3. Se ve: /salud informa "modelo_activo" (simulado, respaldo o ninguno).
+  4. Es temporal: condicion de retiro en docs/respaldos.md.
+  5. Se declara: el registro lo dice en la tabla de componentes y en "Que no se probo".
+Con MODELO=real y sin permiso, el servicio falla a la vista: /salud 503, consulta 503
+"modelo_no_disponible", API unhealthy y 2 de 14 escenarios (solo E-11 y E-12, 422).
+Con el respaldo permitido: /salud "modelo_activo: respaldo" y 14 de 14 por la interfaz
+y por la API.
+
+Registro de la ejecucion (41-01 y 41-03):
+  registrar_ejecucion.py escribe la zona automatica de docs/registro_ejecucion.md (fecha,
+  commit, Python, imagenes, componentes, escenarios, pruebas y bitacora) y conserva las
+  tres secciones manuales. El modelo no se declara a mano: se le pregunta a la API.
+  Se niega a escribir si la solucion no responde o si el texto tiene forma de secreto.
+  verificar_registro.py comprueba REG-1 a REG-6 sobre el documento.
+  La ejecucion registrada corrio con el respaldo permitido (MODELO=real y
+  PERMITIR_RESPALDO=1).
+
+Adaptaciones a este repositorio (la raiz de git es D:\DiscoX\GIT\CURSO, dos carpetas
+arriba del bloque):
+  - El estado de git y la comparacion de REG-3 se limitan a la carpeta del bloque
+    (git status -- . y git diff --relative ... -- .).
+  - No cuentan como codigo: docs/ y las salidas .txt de los scripts. Guardar la
+    evidencia despues del commit del codigo no invalida el registro.
+
+Pruebas: 57 pasan y 3 se omiten (las de contrato del modelo real, con el motivo
+"modelo real no disponible: falta GEMINI_API_KEY"). Siguen sin red, sin claves y sin Docker.
+
+Todos los comandos se ejecutan desde esta carpeta (Bloque_41). Los de Python, con el
+entorno virtual activo; los de Docker, con Docker Desktop abierto. En PowerShell:
+
+Levantar (modo respaldo):   $env:MODELO = "real"; $env:PERMITIR_RESPALDO = "1"; docker compose up -d --build --wait --wait-timeout 120
+Levantar (modo normal):     Remove-Item Env:MODELO, Env:PERMITIR_RESPALDO -ErrorAction SilentlyContinue; docker compose up -d --build --wait
+Modelo que atiende:         Invoke-RestMethod http://127.0.0.1:8000/salud
+Pruebas:                    python -m pytest -q -rs
+Verificar la ejecucion:     python verificar_ejecucion.py
+Generar el registro:        python registrar_ejecucion.py
+Verificar el registro:      python verificar_registro.py
+Buscar secretos:            python buscar_secretos.py chocolateria/api:0.4
+Apagar:                     docker compose down
+
+Orden de la entrega (el registro anota el commit del codigo, por eso van dos commits):
+  1. Commit del codigo.
+  2. python registrar_ejecucion.py  (anota ese commit "sin cambios").
+  3. python verificar_registro.py   (6 de 6).
+  4. Commit del registro y de las salidas .txt (solo cambian docs/ y .txt: REG-3 sigue
+     pasando).
+
+
+ENTREGA:
+
+docs/registro_ejecucion.md
+docs/bitacora_ajustes.md
+escenarios.py
+docs/respaldos.md
+registrar_ejecucion.py
+verificar_ejecucion.py
+verificar_registro.py
+
+Archivos que la actividad usa o cambia:
+servicio/respaldo.py                (nuevo: ModeloReal, ModeloRespaldo, elegir_modelo)
+servicio/config.py                  (modelo_pedido y respaldo_permitido)
+servicio/cadena.py                  (ModeloSimulado.nombre = "simulado")
+servicio/logica.py                  (responder pide el modelo a elegir_modelo)
+servicio/errores.py                 (503 modelo_no_disponible)
+servicio/main.py                    (/salud con modelo_activo; 503 sin modelo)
+tests/parciales/test_respaldo.py    (nuevo)
+compose.yaml                        (api 0.4; MODELO y PERMITIR_RESPALDO)
+.env.example                        (MODELO y PERMITIR_RESPALDO, sin valores secretos)
+buscar_secretos.py                  (del Bloque 38; lo usan el generador y el verificador)
+ejecutar_escenarios.py
+docs/pruebas_parciales.md
+
+Salidas por consola de cada uno de los scripts (evidencia de ejecucion):
+verificar_registro_6de6.txt     (salida de verificar_registro.py despues del commit:
+                                 6 de 6)
+verificar_registro_5de6.txt     (antes del commit: REG-3 falla "se ejecuto con
+                                 cambios sin confirmar")
+registrar_ejecucion.txt         (generacion del registro, segunda generacion que conserva
+                                 lo manual, y los casos en que se niega a escribir)
+verificar_registro_casos.txt    (casos provocados en una copia: REG-2, REG-4, REG-5
+                                 y REG-6 detectan cada problema)
+verificar_ejecucion.txt         (salida de verificar_ejecucion.py: 5 de 5)
+ejecutar_escenarios.txt         (modo normal 14 de 14; MODELO=real sin respaldo 2 de 14,
+                                 /salud y consulta 503; con respaldo 14 de 14 por la
+                                 interfaz y por la API)
+verificar_parciales.txt         (salida de verificar_parciales.py: 5 de 5)
+
+Salida de cada archivo de pruebas (python -m pytest ARCHIVO -v), junto a cada uno:
+tests/parciales/test_recuperar.txt    (8 passed)
+tests/parciales/test_prompt.txt       (4 passed)
+tests/parciales/test_modelo.txt       (4 passed)
+tests/parciales/test_empaquetar.txt   (4 passed)
+tests/parciales/test_config.txt       (7 passed)
+tests/parciales/test_envios.txt       (5 passed)
+tests/parciales/test_cadena.txt       (4 passed)
+tests/parciales/test_contratos.txt    (5 passed)
+tests/parciales/test_respaldo.txt     (16 passed, 3 skipped; con -rs muestra el motivo)
+Las 13 advertencias (DeprecationWarning) vienen del modulo langsmith instalado en el
+entorno virtual, no de las pruebas.
+
+Gracias!

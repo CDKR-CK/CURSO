@@ -1,0 +1,7 @@
+PASA  PAR-1 plan con sus componentes y archivos -> 6 componentes con sus archivos
+PASA  PAR-2 3+ pruebas y una de contrato -> 6 archivos con 3+ pruebas y contrato
+PASA  PAR-3 pruebas aisladas -> sin red, sin Docker, sin entorno real
+PASA  PAR-4 las pruebas pasan -> pasan 32 pruebas
+PASA  PAR-5 cada defecto fue detectado -> 6 defectos detectados
+
+5 de 5 comprobaciones cumplidas
