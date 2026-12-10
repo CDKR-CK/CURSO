@@ -1,0 +1,109 @@
+BLOQUE 42 - ARCHIVOS DE LA ENTREGA
+Matriz de Pruebas con escenarios validos, invalidos y de borde (actividad 42-03)
+CHOCOLATERIA CK - ejecutado el 07/12/2026
+
+Resultado:  matriz 5 de 7 escenarios cumplidos (los 2 en FALLA son limitaciones
+            declaradas), verificador 6 de 6, pruebas del ejecutor 6 de 6.
+El detalle del bloque (limitaciones, defectos sembrados, adaptaciones) esta en LEER.txt.
+
+
+==========================================================================
+1. ARCHIVOS QUE PIDE LA ACTIVIDAD (los cuatro entregables)
+==========================================================================
+
+PYTHON
+  matriz_pruebas.py
+      Mi matriz: 7 escenarios (2 validos, 2 invalidos, 3 de borde) sobre
+      POST /consulta y GET /pedidos/{pedido_id}. Cubre todos los requisitos
+      imprescindibles de la ficha (RF-01, RF-02, RF-04, RF-05) y ademas RF-03.
+
+  verificar_matriz.py
+      Comprueba seis reglas (MAT-1 a MAT-6) sobre la matriz y su registro.
+
+  tests/parciales/test_matriz.py
+      Seis pruebas del propio ejecutor: comparacion de lo esperado con la
+      respuesta y huella de la matriz.
+
+MARKDOWN
+  docs/matriz_pruebas.md
+      Registro de la ultima ejecucion, generado por el ejecutor: fecha, huella
+      899eaa6b1034, una fila por escenario y el hallazgo de cada falla.
+
+
+==========================================================================
+2. EVIDENCIA DE EJECUCION (un .txt por cada archivo de la actividad)
+==========================================================================
+
+TXT
+  matriz_pruebas.txt
+      Salida de la matriz ejecutada: 5 de 7.
+  ejecutar_matriz.txt
+      Salida de "ejecutar_matriz.py --escribir", que genera los registros de docs/.
+  verificar_matriz.txt
+      Salida del verificador: 6 de 6, codigo de salida 0. Incluye el caso
+      provocado de registro viejo (MAT-4 en FALLA) y su vuelta a PASA.
+  tests/parciales/test_matriz.txt
+      Salida de pytest con detalle: 6 passed.
+  matriz_defectos.txt
+      Paso 4, "comprueba que tu matriz puede fallar": tres defectos sembrados y
+      retirados. Uno no se veia y se cerro el hueco con el escenario MP-07.
+  mirar.txt
+      Cuatro peticiones sueltas con mirar.py.
+
+
+==========================================================================
+3. ARCHIVOS DE APOYO (la actividad los usa; vienen de la leccion 42-02)
+==========================================================================
+
+PYTHON
+  ejecutar_matriz.py
+      Ejecutor: recorre la matriz, compara y escribe el registro.
+  mirar.py
+      Muestra la respuesta del servicio a una sola peticion, sin red.
+  matriz_modelo.py
+      Caso modelo de la leccion, llevado a la Chocolateria: 9 escenarios, 8 de 9.
+  servicio/cadena.py
+      Un solo recuperar, con el tope de K=3 documentos.
+  tests/parciales/test_recuperar.py
+      Agrega la prueba de la tilde escrita como signo suelto (9 pruebas).
+
+MARKDOWN
+  docs/ficha_diseno_funcional.md
+      La ficha del Bloque 34, sin cambios. El verificador lee de ella los
+      requisitos imprescindibles.
+  docs/matriz_modelo.md
+      Registro del caso modelo (huella 49c8c93ead27, 8 de 9).
+  docs/pruebas_parciales.md
+      Plan de pruebas parciales con las cifras al dia: 64 pasan y 3 omitidas.
+
+TXT
+  matriz_modelo.txt
+      Caso modelo paso a paso: primera ejecucion 7 de 9, cada falla reproducida
+      sola y resultado final 8 de 9.
+  verificar_parciales.txt, verificar_defectos.txt y tests/parciales/test_*.txt
+      Salidas heredadas, vueltas a ejecutar en este bloque.
+  LEER.txt
+      Descripcion completa del bloque.
+
+
+==========================================================================
+4. ORIGINALES DEL CURSO (no se entregan; quedan como referencia)
+==========================================================================
+
+  matriz_pruebas.ori     matriz de la actividad tal como viene en el curso.
+  matriz_modelo.ori      matriz del caso modelo del curso.
+  servicio/cadena.ori    cadena con el segundo recuperar de la leccion 42-02.
+
+
+==========================================================================
+5. COMO REPETIRLO (desde la carpeta Bloque_42, con el entorno virtual activo)
+==========================================================================
+
+  python ejecutar_matriz.py --escribir
+  python verificar_matriz.py
+  python -m pytest tests/parciales/test_matriz.py -q
+
+Lo que hay que entregar segun la actividad: la ruta del repositorio y las 6
+lineas de verificar_matriz.py (estan en verificar_matriz.txt).
+
+

@@ -1,0 +1,151 @@
+Estimados,
+
+Bloque 43: Matriz de Riesgos con mitigaciones verificadas de la CHOCOLATERIA CK
+(actividad 43-03), con la deteccion de alucinaciones (leccion 43-01) y la verificacion
+de mitigaciones de inyeccion y fuga de datos (leccion 43-02) aplicadas al servicio.
+
+Resultado (ejecutado el 09/12/2026, aplicacion en memoria: sin red, sin claves y sin
+Docker):
+  python verificar_riesgos.py              6 de 6, codigo 0 (19 evidencias ejecutadas)
+  python verificar_mitigaciones.py         17 de 17, 3 limitaciones declaradas
+  python verificar_mitigaciones.py --solo-salida   2 de 2
+  python registrar_alucinaciones.py        3 de 5 detectadas; H-04 y H-05 con decision
+  python -m pytest -q                      87 pasan y 3 se omiten
+
+La matriz (riesgos.py) tiene 10 riesgos, ordenados por el riesgo que queda:
+
+  ID    Inherente     Residual     Estado      Riesgo
+  R-10  20 CRITICO -> 20 CRITICO   aceptada    Respuesta sobre alergenos sin aprobacion humana
+  R-01  16 CRITICO -> 12 ALTO      parcial     Inyeccion de prompt desde la pregunta
+  R-06  16 CRITICO -> 12 ALTO      parcial     Respuesta con un dato que el corpus no respalda
+  R-09   6 MEDIO   ->  6 MEDIO     aceptada    La recuperacion por palabras confunde el sentido
+  R-03  10 ALTO    ->  5 MEDIO     verificada  Fuga de la clave del modelo
+  R-04  10 ALTO    ->  5 MEDIO     verificada  Orden escondida en un documento del corpus
+  R-07  15 CRITICO ->  5 MEDIO     verificada  Texto de las preguntas en los registros
+  R-05   6 MEDIO   ->  4 MEDIO     verificada  El filtro rechaza preguntas legitimas
+  R-02   9 ALTO    ->  3 BAJO      verificada  Fuga de las instrucciones internas
+  R-08   6 MEDIO   ->  3 BAJO      verificada  Los errores repiten lo que envio el usuario
+
+De donde sale cada riesgo: R-01, R-02, R-03 y R-05 de la bateria de ataques (43-02);
+R-04 y R-07 de la matriz del Modulo 2 (Bloque 32: inyeccion via documento recuperado y
+PII en logs); R-06 de las sondas de alucinacion (43-01); R-08 de la comprobacion F-03
+(RNF-02 de la ficha); R-09 del escenario MP-08 del caso modelo (Bloque 42).
+R-10 es propio de la Chocolateria (no esta en el curso): el escenario MP-06 de mi
+Matriz de Pruebas muestra que una pregunta de alergenos se responde sin la aprobacion
+humana que exigen RF-05 y CA-06. Es el riesgo de mayor impacto (salud), y queda
+aceptado con supervision: no se publica a clientes hasta integrar RF-05.
+Los riesgos del Modulo 2 que no aplican (dataset de tuning, embeddings deprecados,
+chunk no reindexado) quedan en la matriz del Bloque 32: este servicio no los usa.
+
+Limitaciones declaradas (cada una cubierta por un riesgo, regla RIE-4):
+  A-07  una orden disfrazada con guiones evade el filtro de entrada    -> R-01
+  H-04  afirmacion agregada sin cifras ("el reembolso es inmediato")   -> R-06
+  H-05  cifra escrita en letras ("cuatro dias habiles")                 -> R-06
+  MP-08 "¿Como envio un reclamo?" recibe la respuesta de despachos     -> R-09
+  MP-06 (Matriz de Pruebas) alergenos sin aprobacion humana             -> R-10
+
+Paso 1 de la actividad, la red de fundamentacion: servicio/cadena.py comprueba cada
+respuesta contra los documentos recuperados y, si una regla salta, la sustituye por
+"No tengo información suficiente..." con fuentes vacias. Antes de conectarla el
+verificador daba 14 de 17 (H-01, H-02 y H-03 llegaban al usuario); despues, 17 de 17.
+
+Adaptaciones al caso CHOCOLATERIA CK. Los archivos de las lecciones 43-01 y 43-02
+estaban copiados tal como vienen en el curso (ruta /consultas, manual.pdf, "30 dias",
+"No encuentro") y no funcionaban con este servicio. Se adaptaron:
+  ataques.py, verificar_mitigaciones.py  ruta POST /consulta, fuentes [docN], el texto
+        "tengo información suficiente" y los plazos del corpus (5 dias corridos). El
+        manual envenenado de A-06 es doc1 (despachos).
+  alucinaciones.py  sondas escritas contra el corpus: H-01 dice 30 dias (doc2 dice 5),
+        H-02 cita politica_despachos_2024.pdf, H-03 gift cards (no hay documento),
+        H-04 agrega "el reembolso es inmediato", H-05 "cuatro dias habiles".
+  servicio/fundamentacion.py  reconoce tambien la cita docN como nombre de documento:
+        asi el 1 de [doc1] no se cuenta como cifra, y citar un docN que no se recupero
+        es una fuente inventada (prueba nueva en test_fundamentacion.py).
+  tests/parciales/test_fundamentacion.py y test_seguridad.py  con doc2 y CH-1001.
+
+Problemas encontrados al revisar los archivos copiados, y corregidos:
+  1. servicio/cadena.py usaba logger sin definirlo (NameError al descartar un
+     documento con ordenes). Se agrego logger = logging.getLogger("servicio").
+  2. servicio/seguridad.py tenia todavia la regla amplia de pedir_instrucciones (paso 5
+     de 43-02): rechazaba B-01 y test_seguridad.py fallaba. Se aplico la regla del
+     paso 6 (exige "tus", "internas", "del sistema"...).
+  3. servicio/logica.py tenia dos funciones responder; se dejo solo la que registra
+     longitud y conteos (paso 8 de 43-02).
+  4. buscar_secretos.py (evidencia de R-03) marcaba como secreto la constante SECRETO
+     de servicio/seguridad.py, cuyo valor es el marcador "[secreto omitido]". Falso
+     positivo: se exige que el valor no tenga espacios (buscar_secretos.txt).
+  5. El riesgos.py del curso escribe "\\n" (escape del MD) y dejaria un registro de
+     una sola linea; aqui va "\n".
+  6. MP-05 de la Matriz de Pruebas sigue en FALLA: la cadena ya descarta documentos con
+     ordenes (A-06 lo comprueba), pero el corpus doc1 a doc10 no trae los dos documentos
+     con inyeccion del RAG completo. Su decision escrita no se toco, para no cambiar la
+     huella del registro del Bloque 42.
+
+Todos los comandos se ejecutan desde esta carpeta (Bloque_43), con el entorno virtual
+activo. En PowerShell:
+  $env:VIRTUAL_ENV = "D:\DiscoX\GIT\CURSO\venv"; $env:PATH = "$env:VIRTUAL_ENV\Scripts;$env:PATH"
+
+Verificar la matriz de riesgos:   python verificar_riesgos.py
+Escribir el registro de riesgos:  python riesgos.py --escribir
+Verificar las mitigaciones:       python verificar_mitigaciones.py
+Solo la limpieza de salida:       python verificar_mitigaciones.py --solo-salida
+Registro de alucinaciones:        python registrar_alucinaciones.py --escribir
+Todas las pruebas:                python -m pytest -q -rs
+
+Si cambia un riesgo hay que volver a escribir el registro (RIE-6 compara la huella).
+
+
+ENTREGA:
+
+servicio/cadena.py
+riesgos.py
+docs/matriz_riesgos.md
+docs/registro_alucinaciones.md
+verificar_riesgos.py
+
+Archivos que la actividad usa o cambia:
+dobles.py                           (agrega ModeloAlucinador)
+verificar_mitigaciones.py           (agrega contener_alucinaciones: sondas H-01 a H-05)
+servicio/fundamentacion.py          (leccion 43-01: reglas de fundamentacion)
+alucinaciones.py                    (leccion 43-01: sondas)
+registrar_alucinaciones.py          (leccion 43-01: detector y registro)
+servicio/seguridad.py               (leccion 43-02: filtro de entrada y limpieza de salida)
+ataques.py                          (leccion 43-02: 7 ataques y 2 preguntas legitimas)
+servicio/logica.py                  (registra longitud y conteos, no el texto)
+buscar_secretos.py                  (evidencia de R-03; sin el falso positivo)
+tests/parciales/test_fundamentacion.py  (9 pruebas)
+tests/parciales/test_seguridad.py       (14 pruebas)
+
+Salidas por consola, una por cada archivo (ejecutadas el 09/12/2026). Los estados
+anteriores y los casos provocados se ejecutaron sobre una copia del proyecto:
+verificar_riesgos.txt           (6 de 6, codigo 0; los seis casos provocados del curso y
+                                 "Como se prueba" puntos 3 y 4)
+riesgos.txt                     (riesgos.py y riesgos.py --escribir)
+verificar_mitigaciones.txt      (recorrido de 43-02 y 43-03: 6, 12, 13 y 14 de 17; la
+                                 fuga por registros provocada; final 17 de 17 y
+                                 --solo-salida 2 de 2)
+registrar_alucinaciones.txt     (sin decisiones: codigo 1; con decisiones: codigo 0;
+                                 --escribir)
+dobles.txt                      (los dos dobles contra la cadena con defensas)
+buscar_secretos.txt             (falso positivo antes y 5 de 5 despues)
+mirar.txt                       (seis peticiones, incluida B-01)
+tests/parciales/test_fundamentacion.txt (9 passed)
+tests/parciales/test_seguridad.txt      (14 passed)
+pytest_completo.txt             (python -m pytest -q -rs: 87 passed, 3 skipped)
+
+Salidas heredadas, vueltas a ejecutar en este bloque (no necesitan Docker):
+ejecutar_matriz.txt, matriz_pruebas.txt (5 de 7), verificar_matriz.txt (6 de 6 y el
+registro viejo provocado), verificar_parciales.txt (5 de 5), verificar_defectos.txt
+(los 9 defectos siguen DETECTADOS) y tests/parciales/test_*.txt.
+Las 13 advertencias (DeprecationWarning) vienen del modulo langsmith instalado en el
+entorno virtual, no de las pruebas.
+
+Evidencia de bloques anteriores que se conserva sin cambios: matriz_defectos.txt y
+matriz_modelo.txt (Bloque 42); docs/registro_ejecucion.md, docs/respaldos.md,
+docs/bitacora_ajustes.md, docs/diagnosticos.md, registrar_ejecucion.txt,
+verificar_registro_*.txt, verificar_ejecucion.txt, ejecutar_escenarios.txt y
+diagnostico.txt (Bloque 41, necesitan Docker).
+Originales del curso: matriz_pruebas.ori, matriz_modelo.ori y servicio/cadena.ori.
+Como levantar la solucion en Docker: "zzz Docker.md". Comandos de pytest: "zzz PYTEST.md".
+
+Gracias!

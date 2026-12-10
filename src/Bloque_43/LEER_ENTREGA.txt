@@ -1,0 +1,99 @@
+BLOQUE 43 - ARCHIVOS DE LA ENTREGA
+Matriz de Riesgos con mitigaciones verificadas (actividad 43-03)
+CHOCOLATERIA CK - ejecutado el 09/12/2026
+
+Resultado:  verificar_riesgos.py 6 de 6 (codigo 0, 19 evidencias ejecutadas),
+            verificar_mitigaciones.py 17 de 17 con 3 limitaciones declaradas,
+            pruebas 87 pasan y 3 se omiten.
+El detalle del bloque (riesgos, limitaciones, adaptaciones, problemas corregidos)
+esta en LEER.txt.
+
+
+==========================================================================
+1. ARCHIVOS QUE PIDE LA ACTIVIDAD (los cinco entregables)
+==========================================================================
+
+PYTHON
+  servicio/cadena.py
+      Con la comprobacion de fundamentacion activa en la salida: si la respuesta
+      no se apoya en los documentos recuperados, se sustituye por "No tengo
+      información suficiente..." y las fuentes se vacian (riesgo R-06).
+
+  riesgos.py
+      Mi matriz: 10 riesgos con probabilidad, impacto, mitigacion, evidencia
+      ejecutable, estado y riesgo residual. 7 verificados, 2 parciales (R-01,
+      R-06) y 2 aceptados (R-09, R-10).
+
+  verificar_riesgos.py
+      Comprueba seis reglas (RIE-1 a RIE-6) y ejecuta la evidencia de cada riesgo.
+
+MARKDOWN
+  docs/matriz_riesgos.md
+      Registro generado: una fila por riesgo, ordenada por el riesgo que queda,
+      huella 3837e3552c3f.
+
+  docs/registro_alucinaciones.md
+      Registro de la leccion 43-01: 3 de 5 detectadas; H-04 y H-05 con su decision.
+
+
+==========================================================================
+2. EVIDENCIA DE EJECUCION (un .txt por cada archivo)
+==========================================================================
+
+TXT
+  verificar_riesgos.txt
+      Las seis lineas de verificar_riesgos.py (6 de 6, codigo 0), los seis casos
+      provocados del curso y los puntos 3 y 4 de "Como se prueba".
+  riesgos.txt
+      El ranking de los 10 riesgos y la escritura del registro.
+  verificar_mitigaciones.txt
+      De 6 de 17 (sin defensas) a 17 de 17; incluye el paso 1 de la actividad
+      (14 de 17 antes de conectar la fundamentacion) y --solo-salida 2 de 2.
+  registrar_alucinaciones.txt
+      Sondas sin decision (codigo 1) y con decision (codigo 0).
+  dobles.txt, buscar_secretos.txt, mirar.txt
+      Los dobles contra la cadena, el buscador de secretos (evidencia de R-03) y
+      seis peticiones sueltas.
+  tests/parciales/test_fundamentacion.txt, tests/parciales/test_seguridad.txt
+      9 passed y 14 passed.
+  pytest_completo.txt
+      Suite completa: 87 passed, 3 skipped.
+
+
+==========================================================================
+3. ARCHIVOS DE APOYO (lecciones 43-01 y 43-02, adaptados a la Chocolateria)
+==========================================================================
+
+PYTHON
+  servicio/fundamentacion.py     reglas de fundamentacion (cifras, documentos, docN)
+  alucinaciones.py               sondas H-01 a H-05 contra el corpus doc1 a doc10
+  registrar_alucinaciones.py     detector y registro de alucinaciones
+  servicio/seguridad.py          filtro de entrada y limpieza de salida
+  ataques.py                     7 ataques y 2 preguntas legitimas
+  dobles.py                      ModeloVulnerable y ModeloAlucinador
+  verificar_mitigaciones.py      bateria de ataques, sondas y fugas
+  servicio/logica.py             registra longitud y conteos, nunca el texto
+  buscar_secretos.py             sin el falso positivo de la constante SECRETO
+  tests/parciales/test_fundamentacion.py, tests/parciales/test_seguridad.py
+
+MARKDOWN
+  docs/pruebas_parciales.md      cifras al dia: 87 pasan y 3 omitidas
+  LEER.txt                       descripcion completa del bloque
+
+
+==========================================================================
+4. COMO REPETIRLO (desde la carpeta Bloque_43, con el entorno virtual activo)
+==========================================================================
+
+  python riesgos.py --escribir
+  python verificar_riesgos.py
+  python verificar_mitigaciones.py
+  python -m pytest -q
+
+Lo que hay que entregar segun la actividad: la ruta del repositorio, las 6
+lineas de verificar_riesgos.py (estan en verificar_riesgos.txt) y el archivo
+docs/matriz_riesgos.md.
+
+
+
+

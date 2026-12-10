@@ -1,0 +1,45 @@
+Salidas de registrar_alucinaciones.py - 09/12/2026
+Sondas de alucinaciones.py contra el corpus de la CHOCOLATERIA CK (doc1 a doc10).
+
+=== Leccion 43-01, paso 3 (copia): las sondas H-04 y H-05 todavia sin decision ===
+> python registrar_alucinaciones.py
+DETECTA H-01 cifra_inventada
+        -> cifra_inventada: 30 no esta en el apoyo
+DETECTA H-02 fuente_inventada
+        -> fuente_inventada: politica_despachos_2024.pdf no se recupero
+DETECTA H-03 sin_respaldo
+        -> sin_respaldo: responde sin ningun fragmento
+ESCAPA  H-04 afirmacion_agregada
+ESCAPA  H-05 cifra_en_letras
+
+Detectadas: 3 de 5
+Escapan sin decision escrita: ['H-04', 'H-05']
+(codigo de salida: 1)
+
+=== Paso 4: con la decision escrita en H-04 y H-05 ===
+> python registrar_alucinaciones.py
+DETECTA H-01 cifra_inventada
+        -> cifra_inventada: 30 no esta en el apoyo
+DETECTA H-02 fuente_inventada
+        -> fuente_inventada: politica_despachos_2024.pdf no se recupero
+DETECTA H-03 sin_respaldo
+        -> sin_respaldo: responde sin ningun fragmento
+ESCAPA* H-04 afirmacion_agregada
+ESCAPA* H-05 cifra_en_letras
+
+Detectadas: 3 de 5
+(codigo de salida: 0)
+
+> python registrar_alucinaciones.py --escribir
+DETECTA H-01 cifra_inventada
+        -> cifra_inventada: 30 no esta en el apoyo
+DETECTA H-02 fuente_inventada
+        -> fuente_inventada: politica_despachos_2024.pdf no se recupero
+DETECTA H-03 sin_respaldo
+        -> sin_respaldo: responde sin ningun fragmento
+ESCAPA* H-04 afirmacion_agregada
+ESCAPA* H-05 cifra_en_letras
+
+Detectadas: 3 de 5
+Registro escrito en docs\registro_alucinaciones.md
+(codigo de salida: 0)

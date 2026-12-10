@@ -1,0 +1,21 @@
+============================= test session starts =============================
+platform win32 -- Python 3.14.10, pytest-9.2.0, pluggy-1.7.0 -- D:\DiscoX\GIT\CURSO\venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: D:\DiscoX\GIT\CURSO\src\Bloque_43
+plugins: anyio-4.16.0, langsmith-0.14.17
+collecting ... collected 6 items
+
+tests/parciales/test_matriz.py::test_cumple_cuando_estado_y_contenido_coinciden PASSED [ 16%]
+tests/parciales/test_matriz.py::test_avisa_del_estado_distinto PASSED    [ 33%]
+tests/parciales/test_matriz.py::test_avisa_de_lo_que_falta_y_de_lo_que_sobra PASSED [ 50%]
+tests/parciales/test_matriz.py::test_compara_las_fuentes_cuando_se_piden PASSED [ 66%]
+tests/parciales/test_matriz.py::test_contrato_los_motivos_son_una_lista_de_textos PASSED [ 83%]
+tests/parciales/test_matriz.py::test_la_huella_cambia_si_cambia_un_escenario PASSED [100%]
+
+============================== warnings summary ===============================
+..\..\venv\Lib\site-packages\langsmith\_internal\_beta_decorator.py:92: 13 warnings
+  D:\DiscoX\GIT\CURSO\venv\Lib\site-packages\langsmith\_internal\_beta_decorator.py:92: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+    if asyncio.iscoroutinefunction(func):
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================= 6 passed, 13 warnings in 0.03s ========================

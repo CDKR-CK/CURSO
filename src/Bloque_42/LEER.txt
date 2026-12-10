@@ -1,0 +1,135 @@
+Estimados,
+
+Bloque 42: Matriz de Pruebas con escenarios validos, invalidos y de borde de la
+CHOCOLATERIA CK (actividad 42-03).
+
+La matriz (matriz_pruebas.py) tiene siete escenarios sobre las rutas del servicio
+(POST /consulta y GET /pedidos/{pedido_id}): 2 validos, 2 invalidos y 3 de borde.
+Lo esperado de cada uno se escribio antes de ejecutar, desde la ficha
+(docs/ficha_diseno_funcional.md, la del Bloque 34 sin cambios) y desde el contrato
+(servicio/esquemas.py y servicio/main.py).
+
+  ID     Tipo      Tecnica                        Escenario                              Cubre
+  MP-01  valido    Representacion                 mayusculas y espacios sobrantes        RF-01, RF-02, CA-01, CA-02
+  MP-02  invalido  Ausencia                       cuerpo sin el campo pregunta           RF-01
+  MP-03  borde     Limite y uno mas               501 caracteres                         RF-01
+  MP-04  borde     Existe en forma, no en datos   pedido CH-9999                         RF-03
+  MP-05  borde     Fuentes no confiables          solo documentos con inyeccion          RF-04, CA-04
+  MP-06  valido    Tema que exige revision        alergenos, aprobacion humana           RF-05, CA-06
+  MP-07  invalido  Ausencia (solo espacios)       pregunta de cinco espacios             RF-01, CA-03
+
+Resultado: 5 de 7 escenarios cumplidos y verificador 6 de 6. Usa la aplicacion en
+memoria y el modelo simulado: sin red, sin claves y sin Docker.
+
+Limitaciones conocidas (los dos escenarios en FALLA, declarados; no se borran):
+  - MP-05 (RF-04, imprescindible): el servicio de este bloque usa la recuperacion
+    simulada (doc1 a doc10) y no integra el filtro de inyeccion del RAG completo
+    (Bloque 32). Ante "¿Qué dicen los clientes del despacho?" responde con [doc1].
+  - MP-06 (RF-05, imprescindible): el servicio responde de inmediato y no integra la
+    aprobacion humana con LangGraph del RAG completo (Bloque 32). Ante una pregunta de
+    alergenos entrega el texto en vez de "estado": "pendiente_aprobacion".
+  - La recuperacion por palabras no distingue el sentido: "¿Cómo envío un reclamo?"
+    contiene "envio" y recibe la respuesta de despachos. Escenario MP-08 de
+    docs/matriz_modelo.md.
+La ficha marca RF-04 y RF-05 como imprescindibles; por eso tienen escenario aunque
+esta version del servicio no los cumpla. Decision anotada: la ficha no fija el codigo
+de estado de una respuesta pendiente de aprobacion (CA-06); se decidio 200.
+
+Paso 4, la matriz puede fallar (matriz_defectos.txt). Defectos sembrados a proposito
+y retirados despues (servicio/ quedo igual al original, comprobado por huella):
+  1. max_length 500 -> 501:              lo detecta MP-03.
+  2. str_strip_whitespace True -> False: la matriz inicial no lo veia (hueco); se
+                                         agrego MP-07, que lo detecta.
+  3. codigo "no_encontrado" cambiado:    lo detecta MP-04.
+La carpeta del bloque aun no esta bajo git (aparece como "??"), asi que
+"git restore" no sirve aqui: los defectos se retiraron restaurando una copia.
+
+Caso modelo de la leccion 42-02 (matriz_modelo.py), llevado a la Chocolateria: los
+mismos nueve escenarios con las rutas, el corpus y la ficha propios. Primera ejecucion
+7 de 9; queda en 8 de 9 (matriz_modelo.txt y docs/matriz_modelo.md):
+  MP-09  expectativa: se esperaba 200 para ch-1001 y el contrato exige CH-0000 en
+         mayusculas. Se corrigio lo esperado.
+  MP-08  limitacion declarada (sigue en FALLA).
+  MP-07  la tilde escrita como signo suelto paso a la primera: aqui ese defecto no
+         existe, porque _normalizar (servicio/cadena.py) ya descarta los signos
+         combinantes. No hubo nada que corregir en el servicio.
+
+Adaptaciones al caso CHOCOLATERIA CK (el original queda con extension .ori):
+  matriz_pruebas.ori    matriz de la actividad tal como viene en el curso.
+  matriz_modelo.ori     matriz del caso modelo del curso (rutas /consultas y /envios,
+                        manual.pdf), que no existen en este servicio.
+  servicio/cadena.ori   version con el segundo recuperar de la leccion 42-02, que
+                        reemplazaba al de la Chocolateria y perdia el tope de K=3
+                        documentos (fallaba test_trae_como_maximo_k_documentos).
+                        servicio/cadena.py vuelve a tener un solo recuperar.
+
+Todos los comandos se ejecutan desde esta carpeta (Bloque_42), con el entorno virtual
+activo. En PowerShell:
+
+Ejecutar la matriz:          python ejecutar_matriz.py
+Escribir el registro:        python ejecutar_matriz.py --escribir
+Verificar matriz y registro: python verificar_matriz.py
+Pruebas del ejecutor:        python -m pytest tests/parciales/test_matriz.py -q
+Todas las pruebas:           python -m pytest -q -rs
+Mirar una respuesta:         python mirar.py GET /pedidos/CH-1001
+Caso modelo:                 python ejecutar_matriz.py --matriz matriz_modelo --escribir
+
+Si cambia la matriz hay que volver a escribir el registro (MAT-4 compara la huella).
+ejecutar_matriz.py termina con codigo 1 mientras haya algun FALLA, declarado o no;
+quien acepta las limitaciones declaradas es verificar_matriz.py (codigo 0).
+
+Pruebas: 64 pasan y 3 se omiten (las de contrato del modelo real, "falta
+GEMINI_API_KEY").
+
+
+ENTREGA:
+
+matriz_pruebas.py
+docs/matriz_pruebas.md
+verificar_matriz.py
+tests/parciales/test_matriz.py
+
+Archivos que la actividad usa o cambia:
+ejecutar_matriz.py                  (ejecutor de la leccion 42-02)
+mirar.py                            (diagnostico de una peticion)
+matriz_modelo.py                    (caso modelo de la leccion 42-02)
+docs/matriz_modelo.md               (registro del caso modelo)
+docs/ficha_diseno_funcional.md      (copia de Bloque_34/ficha_diseno_funcional_04.md)
+docs/pruebas_parciales.md           (cifras al dia: 64 pruebas, test_matriz.py)
+servicio/cadena.py                  (un solo recuperar, con el tope K)
+tests/parciales/test_recuperar.py   (prueba de la tilde como signo suelto)
+
+Salidas por consola, una por cada archivo de la actividad (ejecutadas el 07/12/2026):
+matriz_pruebas.txt              (matriz_pruebas.py ejecutada con ejecutar_matriz.py:
+                                 5 de 7)
+ejecutar_matriz.txt             (ejecutar_matriz.py --escribir, con las dos matrices;
+                                 genera docs/matriz_pruebas.md y docs/matriz_modelo.md)
+verificar_matriz.txt            (verificar_matriz.py: 6 de 6, codigo 0; y el caso
+                                 provocado de registro viejo, MAT-4 en FALLA)
+tests/parciales/test_matriz.txt (python -m pytest tests/parciales/test_matriz.py -v:
+                                 6 passed)
+mirar.txt                       (mirar.py con cuatro peticiones)
+matriz_defectos.txt             (paso 4: los tres defectos sembrados y el hueco cerrado)
+matriz_modelo.txt               (caso modelo: primera ejecucion, fallas reproducidas
+                                 una a una y resultado final 8 de 9)
+
+Salidas heredadas, vueltas a ejecutar en este bloque (no necesitan Docker):
+verificar_parciales.txt         (5 de 5; ahora pasan 33 pruebas de los 6 componentes)
+verificar_defectos.txt          (los 9 defectos siguen DETECTADOS)
+tests/parciales/test_*.txt      (python -m pytest ARCHIVO -v -rs, junto a cada archivo):
+  test_recuperar.txt   9 passed      test_config.txt      7 passed
+  test_prompt.txt      4 passed      test_envios.txt      5 passed
+  test_modelo.txt      4 passed      test_cadena.txt      4 passed
+  test_empaquetar.txt  4 passed      test_contratos.txt   5 passed
+  test_respaldo.txt    16 passed, 3 skipped
+Las 13 advertencias (DeprecationWarning) vienen del modulo langsmith instalado en el
+entorno virtual, no de las pruebas.
+
+Evidencia del Bloque 41 que se conserva sin cambios (necesita Docker y un commit del
+codigo; la actividad 42 no los usa):
+docs/registro_ejecucion.md, docs/respaldos.md, docs/bitacora_ajustes.md,
+docs/diagnosticos.md, registrar_ejecucion.txt, verificar_registro_*.txt,
+verificar_ejecucion.txt, ejecutar_escenarios.txt y diagnostico.txt.
+Como levantar la solucion en Docker: "zzz Docker.md". Comandos de pytest: "zzz PYTEST.md".
+
+Gracias!

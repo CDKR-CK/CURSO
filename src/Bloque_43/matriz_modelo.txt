@@ -1,0 +1,56 @@
+Matriz del caso modelo (leccion 42-02) sobre la CHOCOLATERIA CK - 07/12/2026
+
+=== 1) Primera ejecucion, sin hallazgos: 7 de 9 ===
+> python ejecutar_matriz.py --matriz matriz_modelo
+PASA  MP-01 valido   200  103 ms
+PASA  MP-02 valido   200    5 ms
+PASA  MP-03 valido   200    4 ms
+PASA  MP-04 invalido 422    3 ms
+PASA  MP-05 invalido 422    3 ms
+PASA  MP-06 borde    200    4 ms
+PASA  MP-07 borde    200    4 ms
+FALLA MP-08 borde    200    5 ms
+      -> falta 'tengo información suficiente'
+      -> fuentes ['[doc1]'], se esperaba []
+FALLA MP-09 borde    422    4 ms
+      -> estado 422, se esperaba 200
+      -> falta 'tránsito'
+
+Escenarios: 7 de 9 cumplidos
+
+=== 2) MP-09 reproducido solo: expectativa mal escrita ===
+> python mirar.py GET /pedidos/ch-1001
+estado 422
+{
+  "codigo": "entrada_invalida",
+  "mensaje": "La peticion no cumple el formato esperado.",
+  "campos": [
+    {
+      "campo": "pedido_id",
+      "problema": "String should match pattern '^CH-\\d{4}$'"
+    }
+  ]
+}
+
+=== 3) MP-08 reproducido solo, y la misma pregunta sin la palabra envio: limitacion ===
+¿Cómo envío un reclamo? -> 200 {"respuesta": "Despachos: tardan 2 días hábiles en la Región Metropolitana y de 3 a 5 días hábiles en otras regiones. Son gratis en compras desde $30.000. [doc1]", "fuentes": ["[doc1]"]}
+¿Cómo presento un reclamo? -> 200 {"respuesta": "No tengo información suficiente para responder esa pregunta.", "fuentes": []}
+
+=== 4) Con MP-09 corregido y los hallazgos escritos: 8 de 9 ===
+> python ejecutar_matriz.py --matriz matriz_modelo --escribir
+PASA  MP-01 valido   200   99 ms
+PASA  MP-02 valido   200    6 ms
+PASA  MP-03 valido   200    5 ms
+PASA  MP-04 invalido 422    4 ms
+PASA  MP-05 invalido 422    3 ms
+PASA  MP-06 borde    200    4 ms
+PASA  MP-07 borde    200    5 ms
+FALLA MP-08 borde    200    5 ms
+      -> falta 'tengo información suficiente'
+      -> fuentes ['[doc1]'], se esperaba []
+PASA  MP-09 borde    422    3 ms
+
+Escenarios: 8 de 9 cumplidos
+Registro escrito en docs\matriz_modelo.md
+(codigo de salida: 1)
+

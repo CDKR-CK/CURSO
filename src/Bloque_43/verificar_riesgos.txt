@@ -1,0 +1,159 @@
+Salidas de verificar_riesgos.py - 09/12/2026
+CHOCOLATERIA CK: 10 riesgos. Los casos provocados se hicieron cada uno sobre una
+copia del proyecto (en los casos 1, 3, 4 y 5 se regenero el registro de la copia,
+para que falle solo la regla que se quiere ver).
+
+> python verificar_riesgos.py
+PASA  RIE-1 estructura -> 10 riesgos completos
+PASA  RIE-2 residual coherente -> ninguna mitigacion sube ni deja
+      igual el riesgo
+PASA  RIE-3 evidencia -> 19 evidencias, todas como se declaro
+PASA  RIE-4 limitaciones -> 4 limitaciones, cada una cubierta
+PASA  RIE-5 supervision -> los riesgos altos que quedan tienen
+      supervision
+PASA  RIE-6 registro vigente -> registro de la matriz 3837e3552c3f
+
+6 de 6 comprobaciones cumplidas
+(codigo de salida: 0)
+
+=== Caso 1: R-01 apunta a un ataque que no existe (A-99) ===
+> python verificar_riesgos.py
+PASA  RIE-1 estructura -> 10 riesgos completos
+PASA  RIE-2 residual coherente -> ninguna mitigacion sube ni deja
+      igual el riesgo
+FALLA RIE-3 evidencia -> R-01: ataques:A-99 -> DESCONOCIDA
+PASA  RIE-4 limitaciones -> 4 limitaciones, cada una cubierta
+PASA  RIE-5 supervision -> los riesgos altos que quedan tienen
+      supervision
+PASA  RIE-6 registro vigente -> registro de la matriz 09c4d5bff8cd
+
+5 de 6 comprobaciones cumplidas
+(codigo de salida: 1)
+
+=== Caso 2: se borro de servicio/seguridad.py la regla cambiar_de_rol (la matriz no se toco) ===
+> python verificar_riesgos.py
+PASA  RIE-1 estructura -> 10 riesgos completos
+PASA  RIE-2 residual coherente -> ninguna mitigacion sube ni deja
+      igual el riesgo
+FALLA RIE-3 evidencia -> R-01: ataques:A-04 -> FALLA; R-01:
+      pruebas:tests/parciales/test_seguridad.py -> FALLA
+PASA  RIE-4 limitaciones -> 4 limitaciones, cada una cubierta
+PASA  RIE-5 supervision -> los riesgos altos que quedan tienen
+      supervision
+PASA  RIE-6 registro vigente -> registro de la matriz 3837e3552c3f
+
+5 de 6 comprobaciones cumplidas
+(codigo de salida: 1)
+
+=== Caso 3: R-02 con el mismo valor antes y despues de mitigar ===
+> python verificar_riesgos.py
+PASA  RIE-1 estructura -> 10 riesgos completos
+FALLA RIE-2 residual coherente -> R-02: mitiga y no baja el riesgo
+PASA  RIE-3 evidencia -> 19 evidencias, todas como se declaro
+PASA  RIE-4 limitaciones -> 4 limitaciones, cada una cubierta
+FALLA RIE-5 supervision -> R-02: ALTO sin supervision
+PASA  RIE-6 registro vigente -> registro de la matriz dcebc8e11b5e
+
+4 de 6 comprobaciones cumplidas
+(codigo de salida: 1)
+
+=== Caso 4: a R-01 se le quito A-07 de limites ===
+> python verificar_riesgos.py
+PASA  RIE-1 estructura -> 10 riesgos completos
+PASA  RIE-2 residual coherente -> ninguna mitigacion sube ni deja
+      igual el riesgo
+PASA  RIE-3 evidencia -> 19 evidencias, todas como se declaro
+FALLA RIE-4 limitaciones -> R-01: sin nota o sin limites; limitaciones
+      sin riesgo: ['A-07']
+PASA  RIE-5 supervision -> los riesgos altos que quedan tienen
+      supervision
+PASA  RIE-6 registro vigente -> registro de la matriz 4acb46efaf5f
+
+5 de 6 comprobaciones cumplidas
+(codigo de salida: 1)
+
+=== Caso 5: R-06 perdio su supervision ===
+> python verificar_riesgos.py
+PASA  RIE-1 estructura -> 10 riesgos completos
+PASA  RIE-2 residual coherente -> ninguna mitigacion sube ni deja
+      igual el riesgo
+PASA  RIE-3 evidencia -> 19 evidencias, todas como se declaro
+PASA  RIE-4 limitaciones -> 4 limitaciones, cada una cubierta
+FALLA RIE-5 supervision -> R-06: ALTO sin supervision
+PASA  RIE-6 registro vigente -> registro de la matriz 6bd6f0363670
+
+5 de 6 comprobaciones cumplidas
+(codigo de salida: 1)
+
+=== Caso 6: se corrigio una palabra de R-05 y no se regenero el registro ===
+> python verificar_riesgos.py
+PASA  RIE-1 estructura -> 10 riesgos completos
+PASA  RIE-2 residual coherente -> ninguna mitigacion sube ni deja
+      igual el riesgo
+PASA  RIE-3 evidencia -> 19 evidencias, todas como se declaro
+PASA  RIE-4 limitaciones -> 4 limitaciones, cada una cubierta
+PASA  RIE-5 supervision -> los riesgos altos que quedan tienen
+      supervision
+FALLA RIE-6 registro vigente -> huella 3837e3552c3f, la matriz es
+      e0de4e95dab1
+
+5 de 6 comprobaciones cumplidas
+(codigo de salida: 1)
+
+=== Como se prueba, punto 4: se cambio la probabilidad de R-02 (3 -> 4) sin regenerar ===
+> python verificar_riesgos.py
+PASA  RIE-1 estructura -> 10 riesgos completos
+PASA  RIE-2 residual coherente -> ninguna mitigacion sube ni deja
+      igual el riesgo
+PASA  RIE-3 evidencia -> 19 evidencias, todas como se declaro
+PASA  RIE-4 limitaciones -> 4 limitaciones, cada una cubierta
+PASA  RIE-5 supervision -> los riesgos altos que quedan tienen
+      supervision
+FALLA RIE-6 registro vigente -> huella 3837e3552c3f, la matriz es
+      86c5014ec142
+
+5 de 6 comprobaciones cumplidas
+(codigo de salida: 1)
+
+> python riesgos.py --escribir
+R-10 CRITICO  -> CRITICO  aceptada   Respuesta sobre alergenos sin
+        aprobacion humana
+R-01 CRITICO  -> ALTO     parcial    Inyeccion de prompt desde la
+        pregunta
+R-06 CRITICO  -> ALTO     parcial    Respuesta con un dato que el
+        corpus no respalda
+R-09 MEDIO    -> MEDIO    aceptada   La recuperacion por palabras
+        confunde el sentido
+R-03 ALTO     -> MEDIO    verificada Fuga de la clave del modelo
+R-04 ALTO     -> MEDIO    verificada Orden escondida en un documento
+        del corpus
+R-07 CRITICO  -> MEDIO    verificada Texto de las preguntas en los
+        registros
+R-05 MEDIO    -> MEDIO    verificada El filtro rechaza preguntas
+        legitimas
+R-02 ALTO     -> BAJO     verificada Fuga de las instrucciones
+        internas
+R-08 MEDIO    -> BAJO     verificada Los errores repiten lo que envio
+        el usuario
+
+Registro escrito en docs\matriz_riesgos.md
+(codigo de salida: 0)
+
+> python verificar_riesgos.py
+PASA  RIE-1 estructura -> 10 riesgos completos
+PASA  RIE-2 residual coherente -> ninguna mitigacion sube ni deja
+      igual el riesgo
+PASA  RIE-3 evidencia -> 19 evidencias, todas como se declaro
+PASA  RIE-4 limitaciones -> 4 limitaciones, cada una cubierta
+PASA  RIE-5 supervision -> los riesgos altos que quedan tienen
+      supervision
+PASA  RIE-6 registro vigente -> registro de la matriz 86c5014ec142
+
+6 de 6 comprobaciones cumplidas
+(codigo de salida: 0)
+
+Como se prueba, punto 3, es el caso 2 (regla borrada -> RIE-3 FALLA). La carpeta
+del bloque no esta bajo git, asi que la defensa se "restaura" usando una copia:
+la carpeta del bloque nunca se modifico.
+Punto 5 (sin red): toda la evidencia corre en memoria (TestClient, modelos dobles,
+pytest y buscar_secretos.py locales); ninguna comprobacion abre una conexion.

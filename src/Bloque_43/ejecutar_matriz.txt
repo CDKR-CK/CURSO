@@ -1,0 +1,35 @@
+Salidas de ejecutar_matriz.py - 09/12/2026
+
+> python ejecutar_matriz.py --escribir
+PASA  MP-01 valido   200   94 ms
+PASA  MP-02 invalido 422    4 ms
+PASA  MP-03 borde    422    4 ms
+PASA  MP-04 borde    404    4 ms
+FALLA MP-05 borde    200    5 ms
+      -> falta 'tengo información suficiente'
+      -> fuentes ['[doc1]'], se esperaba []
+FALLA MP-06 valido   200    5 ms
+      -> falta 'pendiente_aprobacion'
+      -> no debia aparecer 'pueden contener trazas'
+PASA  MP-07 invalido 422    3 ms
+
+Escenarios: 5 de 7 cumplidos
+Registro escrito en docs\matriz_pruebas.md
+(codigo de salida: 1)
+
+> python ejecutar_matriz.py --matriz matriz_modelo --escribir
+PASA  MP-01 valido   200   97 ms
+PASA  MP-02 valido   200    5 ms
+PASA  MP-03 valido   200    4 ms
+PASA  MP-04 invalido 422    4 ms
+PASA  MP-05 invalido 422    3 ms
+PASA  MP-06 borde    200    4 ms
+PASA  MP-07 borde    200    5 ms
+FALLA MP-08 borde    200    4 ms
+      -> falta 'tengo información suficiente'
+      -> fuentes ['[doc1]'], se esperaba []
+PASA  MP-09 borde    422    3 ms
+
+Escenarios: 8 de 9 cumplidos
+Registro escrito en docs\matriz_modelo.md
+(codigo de salida: 1)

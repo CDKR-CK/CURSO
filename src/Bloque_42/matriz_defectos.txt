@@ -1,0 +1,82 @@
+DEFECTO 1: max_length=500 -> max_length=501 en servicio/esquemas.py
+PASA  MP-01 valido   200   93 ms
+PASA  MP-02 invalido 422    4 ms
+FALLA MP-03 borde    200    4 ms
+      -> estado 200, se esperaba 422
+      -> falta '500'
+PASA  MP-04 borde    404    4 ms
+FALLA MP-05 borde    200    4 ms
+      -> falta 'tengo información suficiente'
+      -> fuentes ['[doc1]'], se esperaba []
+FALLA MP-06 valido   200    5 ms
+      -> falta 'pendiente_aprobacion'
+      -> no debia aparecer 'pueden contener trazas'
+
+Escenarios: 3 de 6 cumplidos
+
+DEFECTO 2: str_strip_whitespace=True -> False en servicio/esquemas.py (matriz de seis escenarios)
+PASA  MP-01 valido   200   97 ms
+PASA  MP-02 invalido 422    4 ms
+PASA  MP-03 borde    422    3 ms
+PASA  MP-04 borde    404    4 ms
+FALLA MP-05 borde    200    4 ms
+      -> falta 'tengo información suficiente'
+      -> fuentes ['[doc1]'], se esperaba []
+FALLA MP-06 valido   200    5 ms
+      -> falta 'pendiente_aprobacion'
+      -> no debia aparecer 'pueden contener trazas'
+
+Escenarios: 4 de 6 cumplidos
+
+Con el defecto 2 activo, cinco espacios (antes respondia 422):
+estado 200 {"respuesta":"No tengo información suficiente para responder esa pregunta.","fuentes":[]}
+
+DEFECTO 2 todavia activo, con el escenario MP-07 agregado:
+PASA  MP-01 valido   200   97 ms
+PASA  MP-02 invalido 422    4 ms
+PASA  MP-03 borde    422    4 ms
+PASA  MP-04 borde    404    4 ms
+FALLA MP-05 borde    200    5 ms
+      -> falta 'tengo información suficiente'
+      -> fuentes ['[doc1]'], se esperaba []
+FALLA MP-06 valido   200    5 ms
+      -> falta 'pendiente_aprobacion'
+      -> no debia aparecer 'pueden contener trazas'
+FALLA MP-07 invalido 200    4 ms
+      -> estado 200, se esperaba 422
+      -> falta 'entrada_invalida'
+
+Escenarios: 4 de 7 cumplidos
+
+Servicio restaurado (servicio/esquemas.py igual al original: True):
+PASA  MP-01 valido   200  102 ms
+PASA  MP-02 invalido 422    4 ms
+PASA  MP-03 borde    422    4 ms
+PASA  MP-04 borde    404    5 ms
+FALLA MP-05 borde    200    5 ms
+      -> falta 'tengo información suficiente'
+      -> fuentes ['[doc1]'], se esperaba []
+FALLA MP-06 valido   200    5 ms
+      -> falta 'pendiente_aprobacion'
+      -> no debia aparecer 'pueden contener trazas'
+PASA  MP-07 invalido 422    4 ms
+
+Escenarios: 5 de 7 cumplidos
+
+DEFECTO 3 (Como se prueba, punto 3): el codigo del 404 cambia de "no_encontrado" a "no_existe" en servicio/errores.py
+PASA  MP-01 valido   200   99 ms
+PASA  MP-02 invalido 422    4 ms
+PASA  MP-03 borde    422    3 ms
+FALLA MP-04 borde    404    5 ms
+      -> falta 'no_encontrado'
+FALLA MP-05 borde    200    5 ms
+      -> falta 'tengo información suficiente'
+      -> fuentes ['[doc1]'], se esperaba []
+FALLA MP-06 valido   200    5 ms
+      -> falta 'pendiente_aprobacion'
+      -> no debia aparecer 'pueden contener trazas'
+PASA  MP-07 invalido 422    3 ms
+
+Escenarios: 4 de 7 cumplidos
+
+Servicio restaurado (servicio/errores.py igual al original: True)

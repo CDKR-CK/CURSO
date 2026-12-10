@@ -1,0 +1,38 @@
+Salidas de verificar_matriz.py - 07/12/2026
+
+> python verificar_matriz.py
+PASA  MAT-1 estructura -> 7 escenarios, los tres tipos
+PASA  MAT-2 esperado claro -> estado y contenido en cada esperado
+PASA  MAT-3 trazabilidad -> 10 requisitos, con los imprescindibles
+PASA  MAT-4 registro vigente -> registro de la matriz 899eaa6b1034
+PASA  MAT-5 fallas clasificadas -> 2 limitacion(es) declarada(s)
+PASA  MAT-6 sin errores 5xx -> ningun escenario provoca un 5xx
+
+6 de 6 comprobaciones cumplidas
+(codigo de salida: 0)
+
+=== Como se prueba, punto 2: se cambio lo esperado de MP-04 sin volver a escribir el registro ===
+> python verificar_matriz.py
+PASA  MAT-1 estructura -> 7 escenarios, los tres tipos
+PASA  MAT-2 esperado claro -> estado y contenido en cada esperado
+PASA  MAT-3 trazabilidad -> 10 requisitos, con los imprescindibles
+FALLA MAT-4 registro vigente -> huella 899eaa6b1034, la matriz es
+      79769f6d80e0
+PASA  MAT-5 fallas clasificadas -> 2 limitacion(es) declarada(s)
+PASA  MAT-6 sin errores 5xx -> ningun escenario provoca un 5xx
+
+5 de 6 comprobaciones cumplidas
+(codigo de salida: 1)
+
+=== Matriz restaurada: el registro vuelve a estar vigente ===
+> python verificar_matriz.py
+PASA  MAT-1 estructura -> 7 escenarios, los tres tipos
+PASA  MAT-2 esperado claro -> estado y contenido en cada esperado
+PASA  MAT-3 trazabilidad -> 10 requisitos, con los imprescindibles
+PASA  MAT-4 registro vigente -> registro de la matriz 899eaa6b1034
+PASA  MAT-5 fallas clasificadas -> 2 limitacion(es) declarada(s)
+PASA  MAT-6 sin errores 5xx -> ningun escenario provoca un 5xx
+
+6 de 6 comprobaciones cumplidas
+(codigo de salida: 0)
+

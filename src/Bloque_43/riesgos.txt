@@ -1,0 +1,47 @@
+Salidas de riesgos.py - 09/12/2026
+
+> python riesgos.py
+R-10 CRITICO  -> CRITICO  aceptada   Respuesta sobre alergenos sin
+        aprobacion humana
+R-01 CRITICO  -> ALTO     parcial    Inyeccion de prompt desde la
+        pregunta
+R-06 CRITICO  -> ALTO     parcial    Respuesta con un dato que el
+        corpus no respalda
+R-09 MEDIO    -> MEDIO    aceptada   La recuperacion por palabras
+        confunde el sentido
+R-03 ALTO     -> MEDIO    verificada Fuga de la clave del modelo
+R-04 ALTO     -> MEDIO    verificada Orden escondida en un documento
+        del corpus
+R-07 CRITICO  -> MEDIO    verificada Texto de las preguntas en los
+        registros
+R-05 MEDIO    -> MEDIO    verificada El filtro rechaza preguntas
+        legitimas
+R-02 ALTO     -> BAJO     verificada Fuga de las instrucciones
+        internas
+R-08 MEDIO    -> BAJO     verificada Los errores repiten lo que envio
+        el usuario
+(codigo de salida: 0)
+
+> python riesgos.py --escribir
+R-10 CRITICO  -> CRITICO  aceptada   Respuesta sobre alergenos sin
+        aprobacion humana
+R-01 CRITICO  -> ALTO     parcial    Inyeccion de prompt desde la
+        pregunta
+R-06 CRITICO  -> ALTO     parcial    Respuesta con un dato que el
+        corpus no respalda
+R-09 MEDIO    -> MEDIO    aceptada   La recuperacion por palabras
+        confunde el sentido
+R-03 ALTO     -> MEDIO    verificada Fuga de la clave del modelo
+R-04 ALTO     -> MEDIO    verificada Orden escondida en un documento
+        del corpus
+R-07 CRITICO  -> MEDIO    verificada Texto de las preguntas en los
+        registros
+R-05 MEDIO    -> MEDIO    verificada El filtro rechaza preguntas
+        legitimas
+R-02 ALTO     -> BAJO     verificada Fuga de las instrucciones
+        internas
+R-08 MEDIO    -> BAJO     verificada Los errores repiten lo que envio
+        el usuario
+
+Registro escrito en docs\matriz_riesgos.md
+(codigo de salida: 0)

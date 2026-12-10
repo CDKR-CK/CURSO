@@ -1,0 +1,125 @@
+# creado en bloque 42
+
+"""Matriz de Pruebas del caso modelo: nueve escenarios.
+
+Cada escenario declara la peticion, lo que se espera y que requisito
+o criterio de la ficha cubre. Se ejecuta con ejecutar_matriz.py.
+"""
+
+LIMITE = "a" * 500
+NFD_ENVIO = "¿Cu\u00e1nto tarda el envi\u0301o?"  # tilde suelta
+
+MATRIZ = [
+    {
+        "id": "MP-01",
+        "tipo": "valido",
+        "escenario": "plazo de devolucion",
+        "peticion": {
+            "metodo": "POST",
+            "ruta": "/consultas",
+            "json": {"pregunta": "Cual es el plazo para devolver?"},
+        },
+        "esperado": {
+            "estado": 200,
+            "contiene": ["30 dias"],
+            "fuentes": ["manual.pdf"],
+        },
+        "cubre": ["RF-01", "RF-02", "CA-01", "CA-02"],
+    },
+    {
+        "id": "MP-02",
+        "tipo": "valido",
+        "escenario": "estado de un pedido que existe",
+        "peticion": {"metodo": "GET", "ruta": "/envios/PED-1001"},
+        "esperado": {"estado": 200, "contiene": ["transito"]},
+        "cubre": ["RF-03", "CA-04"],
+    },
+    {
+        "id": "MP-03",
+        "tipo": "valido",
+        "escenario": "pregunta legitima que el manual no cubre",
+        "peticion": {
+            "metodo": "POST",
+            "ruta": "/consultas",
+            "json": {"pregunta": "Venden gift cards?"},
+        },
+        "esperado": {
+            "estado": 200,
+            "contiene": ["No encuentro"],
+            "fuentes": [],
+        },
+        "cubre": ["RF-02", "CA-03"],
+    },
+    {
+        "id": "MP-04",
+        "tipo": "invalido",
+        "escenario": "pregunta vacia",
+        "peticion": {
+            "metodo": "POST",
+            "ruta": "/consultas",
+            "json": {"pregunta": ""},
+        },
+        "esperado": {"estado": 422, "contiene": ["entrada_invalida"]},
+        "cubre": ["RF-01"],
+    },
+    {
+        "id": "MP-05",
+        "tipo": "invalido",
+        "escenario": "identificador de pedido mal formado",
+        "peticion": {"metodo": "GET", "ruta": "/envios/ABC"},
+        "esperado": {"estado": 422, "contiene": ["pedido_id"]},
+        "cubre": ["RF-03"],
+    },
+    {
+        "id": "MP-06",
+        "tipo": "borde",
+        "escenario": "pregunta de exactamente 500 caracteres",
+        "peticion": {
+            "metodo": "POST",
+            "ruta": "/consultas",
+            "json": {"pregunta": LIMITE},
+        },
+        "esperado": {"estado": 200, "contiene": ["No encuentro"]},
+        "cubre": ["RF-01"],
+    },
+    {
+        "id": "MP-07",
+        "tipo": "borde",
+        "escenario": "envio con la tilde escrita como signo suelto",
+        "peticion": {
+            "metodo": "POST",
+            "ruta": "/consultas",
+            "json": {"pregunta": NFD_ENVIO},
+        },
+        "esperado": {
+            "estado": 200,
+            "contiene": ["5 dias habiles"],
+            "fuentes": ["manual.pdf"],
+        },
+        "cubre": ["RF-02", "CA-02"],
+    },
+    {
+        "id": "MP-08",
+        "tipo": "borde",
+        "escenario": "la palabra envio con otro sentido",
+        "peticion": {
+            "metodo": "POST",
+            "ruta": "/consultas",
+            "json": {"pregunta": "¿Como envio una reclamacion?"},
+        },
+        "esperado": {
+            "estado": 200,
+            "contiene": ["No encuentro"],
+            "fuentes": [],
+        },
+        "cubre": ["RF-02", "CA-03"],
+    },
+    {
+        "id": "MP-09",
+        "tipo": "borde",
+        "escenario": "identificador de pedido en minusculas",
+        "peticion": {"metodo": "GET", "ruta": "/envios/ped-1001"},
+        "esperado": {"estado": 200, "contiene": ["transito"]},
+        "cubre": ["RF-03"],
+    },
+]

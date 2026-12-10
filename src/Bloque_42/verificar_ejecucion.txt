@@ -1,0 +1,7 @@
+PASA  EJE-1 escenarios completos -> 14 escenarios en 7 categorias
+PASA  EJE-2 bitácora de ajustes -> 4 iteraciones, 3 con mejora conservada
+PASA  EJE-3 la solución responde -> la interfaz y la API responden en /salud
+PASA  EJE-4 los escenarios se cumplen -> 14 de 14 escenarios cumplidos
+PASA  EJE-5 repetible y coherente con la bitácora -> dos corridas iguales; 14 de 14 como en la bitácora
+
+5 de 5 comprobaciones cumplidas

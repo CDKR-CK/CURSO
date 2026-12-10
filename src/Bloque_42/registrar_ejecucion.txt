@@ -1,0 +1,35 @@
+Salidas de registrar_ejecucion.py (Bloque 41, 04/12/2026; fechas del registro en UTC)
+
+=== 1) Primera generacion, modo normal (MODELO=simulado) ===
+> python registrar_ejecucion.py
+Registro escrito en docs/registro_ejecucion.md
+  | Fecha (UTC) | 2026-12-04 22:29:24 |
+  | Commit del código | cf87439 (con cambios sin confirmar) |
+  | Modelo | simulado | ModeloSimulado, sin red ni clave |
+  Las tres secciones manuales quedaron con [COMPLETAR]; se escribieron a mano debajo de AUTO:FIN.
+
+=== 2) Segunda generacion, un minuto despues: lo manual se conserva ===
+> python registrar_ejecucion.py
+Registro escrito en docs/registro_ejecucion.md
+  | Fecha (UTC) | 2026-12-04 22:30:37 |
+  La fecha cambio y las tres secciones manuales quedaron intactas.
+
+=== Caso: la solucion no responde (docker compose stop interfaz) ===
+ Container chocolateria-interfaz-1 Stopped 
+La solución no responde: ejecuta docker compose up -d
+codigo de salida: 1
+ Container chocolateria-interfaz-1 Started 
+
+=== Caso: forma de secreto (copia del proyecto; descripcion de un componente con NOMBRE_KEY=valor inventado) ===
+1
+El registro tiene forma de secreto: no se escribio.
+codigo de salida: 1
+
+=== 3) Generacion en modo respaldo (MODELO=real PERMITIR_RESPALDO=1) ===
+> python registrar_ejecucion.py
+Registro escrito en docs/registro_ejecucion.md
+  | Commit del código | cf87439 (con cambios sin confirmar) |
+  | Modelo | respaldo | ModeloRespaldo, porque el modelo real no esta listo |
+  verificar_registro.py dio 4 de 6: REG-3 (codigo sin confirmar) y REG-5 ("Qué no se
+  probó" seguia hablando de ModeloSimulado). Se corrigio la seccion -> 5 de 6.
+  Despues del commit del codigo se vuelve a generar: el commit queda "sin cambios" -> 6 de 6.

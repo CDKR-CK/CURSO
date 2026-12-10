@@ -1,0 +1,8 @@
+PASA  REG-1 estructura del registro -> zona automática y tres secciones manuales
+PASA  REG-2 secciones manuales escritas -> las tres secciones están escritas
+PASA  REG-3 commit vigente -> 551d42f sigue siendo el código actual
+PASA  REG-4 cifras coherentes con la tabla -> 14 de 14; 57 pruebas pasan
+PASA  REG-5 respaldos declarados -> 'Modelo' con respaldo, declarado en el registro
+PASA  REG-6 sin secretos -> ningún valor con forma de secreto
+
+6 de 6 comprobaciones cumplidas

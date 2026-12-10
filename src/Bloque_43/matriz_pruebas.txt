@@ -1,0 +1,18 @@
+Ejecucion de mi Matriz de Pruebas (matriz_pruebas.py) - 09/12/2026
+Aplicacion en memoria y modelo simulado: sin red, sin claves y sin Docker.
+
+> python ejecutar_matriz.py
+PASA  MP-01 valido   200   93 ms
+PASA  MP-02 invalido 422    4 ms
+PASA  MP-03 borde    422    3 ms
+PASA  MP-04 borde    404    4 ms
+FALLA MP-05 borde    200    5 ms
+      -> falta 'tengo información suficiente'
+      -> fuentes ['[doc1]'], se esperaba []
+FALLA MP-06 valido   200    5 ms
+      -> falta 'pendiente_aprobacion'
+      -> no debia aparecer 'pueden contener trazas'
+PASA  MP-07 invalido 422    3 ms
+
+Escenarios: 5 de 7 cumplidos
+(codigo de salida: 1)

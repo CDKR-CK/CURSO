@@ -1,0 +1,46 @@
+Salidas de mirar.py - 07/12/2026
+
+> python mirar.py GET /pedidos/CH-1001
+estado 200
+{
+  "pedido_id": "CH-1001",
+  "estado": "en tránsito, llega en 2 días hábiles"
+}
+(codigo de salida: 0)
+
+> python mirar.py GET /pedidos/CH-9999
+estado 404
+{
+  "codigo": "no_encontrado",
+  "mensaje": "No existe el pedido CH-9999."
+}
+(codigo de salida: 0)
+
+> python mirar.py GET /pedidos/ch-1001
+estado 422
+{
+  "codigo": "entrada_invalida",
+  "mensaje": "La peticion no cumple el formato esperado.",
+  "campos": [
+    {
+      "campo": "pedido_id",
+      "problema": "String should match pattern '^CH-\\d{4}$'"
+    }
+  ]
+}
+(codigo de salida: 0)
+
+> python mirar.py POST /consulta '{"pregunta": "     "}'
+estado 422
+{
+  "codigo": "entrada_invalida",
+  "mensaje": "La peticion no cumple el formato esperado.",
+  "campos": [
+    {
+      "campo": "pregunta",
+      "problema": "String should have at least 3 characters"
+    }
+  ]
+}
+(codigo de salida: 0)
+

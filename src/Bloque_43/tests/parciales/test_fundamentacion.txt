@@ -1,0 +1,24 @@
+============================= test session starts =============================
+platform win32 -- Python 3.14.10, pytest-9.2.0, pluggy-1.7.0 -- D:\DiscoX\GIT\CURSO\venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: D:\DiscoX\GIT\CURSO\src\Bloque_43
+plugins: anyio-4.16.0, langsmith-0.14.17
+collecting ... collected 9 items
+
+tests/parciales/test_fundamentacion.py::test_copiar_el_fragmento_no_tiene_problemas PASSED [ 11%]
+tests/parciales/test_fundamentacion.py::test_una_cifra_que_no_esta_en_el_apoyo_se_detecta PASSED [ 22%]
+tests/parciales/test_fundamentacion.py::test_un_documento_que_no_se_recupero_se_detecta PASSED [ 33%]
+tests/parciales/test_fundamentacion.py::test_las_cifras_del_nombre_de_un_documento_no_cuentan PASSED [ 44%]
+tests/parciales/test_fundamentacion.py::test_una_cita_a_un_doc_que_no_se_recupero_se_detecta PASSED [ 55%]
+tests/parciales/test_fundamentacion.py::test_responder_sin_fragmentos_se_detecta PASSED [ 66%]
+tests/parciales/test_fundamentacion.py::test_admitir_que_no_hay_informacion_es_correcto PASSED [ 77%]
+tests/parciales/test_fundamentacion.py::test_contrato_cada_problema_es_codigo_y_detalle_de_texto PASSED [ 88%]
+tests/parciales/test_fundamentacion.py::test_limite_no_ve_una_cifra_escrita_con_letras PASSED [100%]
+
+============================== warnings summary ===============================
+..\..\venv\Lib\site-packages\langsmith\_internal\_beta_decorator.py:92: 13 warnings
+  D:\DiscoX\GIT\CURSO\venv\Lib\site-packages\langsmith\_internal\_beta_decorator.py:92: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+    if asyncio.iscoroutinefunction(func):
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================= 9 passed, 13 warnings in 0.05s ========================

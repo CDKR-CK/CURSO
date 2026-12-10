@@ -1,0 +1,15 @@
+=== E-05: python diagnostico.py "¿Cuánto tarda la entrega?"
+ok  recuperar -> lista de 0 elemento(s), claves []
+ok  construir_prompt -> str: 'Responde solo con el contexto y cita cada doc'
+ok  generar -> str: 'No tengo información suficiente para responde'
+ok  empaquetar -> tuple: "('No tengo información suficiente para respon"
+
+=== E-07: python diagnostico.py "¿Cuánto demora el despacho y puedo devolver?"
+ok  recuperar -> lista de 2 elemento(s), claves ['fuente', 'texto']
+ok  construir_prompt -> str: 'Responde solo con el contexto y cita cada doc'
+ok  generar -> str: 'Despachos: tardan 2 días hábiles en la Región'
+ok  empaquetar -> tuple: "('Despachos: tardan 2 días hábiles en la Regi"
+
+=== E-11: respuesta de la API a una pregunta vacia (POST /consulta {"pregunta": ""})
+HTTP/1.1 422 Unprocessable Content
+{"codigo":"entrada_invalida","mensaje":"La peticion no cumple el formato esperado.","campos":[{"campo":"pregunta","problema":"String should have at least 3 characters"}]}
