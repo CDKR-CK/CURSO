@@ -1,0 +1,31 @@
+1) En la carpeta de trabajo, ANTES del commit (debe fallar: el clon no recibe el bloque)
+
+> python probar_en_frio.py
+FALLA FRIO-1 clon limpio -> src/Bloque_44/ no llega desde git: falta
+      git add y git commit
+
+0 de 1 pasos cumplidos
+
+2) En una copia del repositorio, con Bloque_44 guardado en un commit
+
+> python probar_en_frio.py
+PASA  FRIO-1 clon limpio -> 50 archivos llegan desde git
+PASA  FRIO-2 instalacion -> 2 comandos del README terminaron bien
+PASA  FRIO-3 pruebas -> 94 passed, 3 skipped, 1 warning in 1.02s
+PASA  FRIO-4 arranque -> /salud responde {'estado': 'ok',
+      'modelo_activo': 'simulado', 'entorno': 'desarrollo', 'modelo':
+      'sin clave'}
+PASA  FRIO-5 consulta -> fuentes: ['[doc2]']
+
+5 de 5 pasos cumplidos
+
+3) En esa copia, quitando requirements-dev.txt de git (fallo provocado, paso 6)
+
+> python verificar_readme.py      -> 8 de 8 (el archivo existe en la carpeta)
+> python probar_en_frio.py
+PASA  FRIO-1 clon limpio -> 49 archivos llegan desde git
+FALLA FRIO-2 instalacion -> 'pip install -r requirements-dev.txt'
+      termina con 1: ERROR: Could not open requirements file: [Errno
+      2] No such file or directory: 'requirements-dev.txt'
+
+1 de 2 pasos cumplidos

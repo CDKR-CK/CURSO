@@ -1,0 +1,14 @@
+> python contar_friccion.py --readme README.md
+Descripción           2
+Instalación           2
+Configuración         1
+Cómo arrancar         1
+Cómo comprobar        1
+Decisiones            1
+Estructura            1
+Limitaciones          1
+Problemas frecuentes  1
+Requisitos            1
+
+12 fricciones en 10 secciones
+README.md tiene las 10 secciones del diario

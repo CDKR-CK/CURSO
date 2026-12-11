@@ -1,0 +1,39 @@
+Estimados,
+
+Bloque 44: README técnico completo de la CHOCOLATERIA CK (actividad 44-03).
+
+Resultado:
+  python verificar_readme.py                        8 de 8
+  python contar_friccion.py --readme README.md      tiene las 10 secciones del diario
+  python probar_en_frio.py                          5 de 5 (en una copia con commit)
+
+Todos los comandos se ejecutan desde esta carpeta (Bloque_44), con el entorno virtual
+activo. En PowerShell:
+  $env:VIRTUAL_ENV = "D:\DiscoX\GIT\CURSO\venv"; $env:PATH = "$env:VIRTUAL_ENV\Scripts;$env:PATH"
+
+La prueba en frio clona el repositorio: solo ve lo que esta en un commit y necesita el
+puerto 8000 libre.
+
+
+ENTREGA:
+
+README.md
+verificar_readme.py
+probar_en_frio.py
+tests/parciales/test_readme.py
+
+De la leccion anterior (44-02), que la actividad necesita:
+contar_friccion.py
+docs/diario_de_friccion.md
+
+Salidas por consola:
+verificar_readme.txt
+contar_friccion.txt
+probar_en_frio.txt
+
+Gracias!
+
+
+
+
+
