@@ -1,0 +1,62 @@
+Estimados,
+
+Bloque 45: documentacion de endpoints, prueba de transferencia, decisiones de
+arquitectura y limitaciones de la CHOCOLATERIA CK (lecciones 45-01, 45-02 y 45-03).
+
+Resultado:
+  python generar_api_md.py --comprobar      docs/api.md esta al dia con el servicio (9 ejemplos)
+  python verificar_transferencia.py         6 de 6
+  python verificar_decisiones.py            7 de 7
+  python verificar_riesgos.py               6 de 6
+  python verificar_readme.py                8 de 8
+  python probar_en_frio.py                  5 de 5 (en una copia con commit)
+  python -m pytest -q                       115 passed, 3 skipped
+
+Todos los comandos se ejecutan desde esta carpeta (Bloque_45), con el entorno virtual
+activo. En PowerShell:
+  $env:VIRTUAL_ENV = "D:\DiscoX\GIT\CURSO\venv"; $env:PATH = "$env:VIRTUAL_ENV\Scripts;$env:PATH"
+
+
+ENTREGA:
+
+Leccion 45-01 (referencia de la API generada):
+ejemplos_api.py
+generar_api_md.py
+docs/api.md
+tests/parciales/test_api_md.py
+
+Leccion 45-02 (prueba de transferencia y arreglos):
+transferencia.py
+registrar_transferencia.py
+verificar_transferencia.py
+docs/prueba_transferencia.md
+tests/parciales/test_transferencia.py
+servicio/main.py
+README.md
+
+Actividad 45-03 (decisiones y limitaciones):
+docs/decisiones.md
+docs/limitaciones.md
+verificar_decisiones.py
+README.md
+riesgos.py
+docs/matriz_riesgos.md
+tests/parciales/test_decisiones.py
+tests/parciales/test_recuperar.py
+
+Del Bloque 43, que la actividad necesita (verificar_riesgos.py y verificar_decisiones.py):
+verificar_riesgos.py
+verificar_mitigaciones.py
+ataques.py
+alucinaciones.py
+dobles.py
+
+Salidas por consola:
+generar_api_md.txt
+verificar_transferencia.txt
+verificar_decisiones.txt
+verificar_riesgos.txt
+verificar_readme.txt
+probar_en_frio.txt
+
+Gracias!

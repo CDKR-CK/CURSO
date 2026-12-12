@@ -1,0 +1,13 @@
+En una copia del repositorio, con Bloque_45 guardado en un commit (la carpeta de
+trabajo aun no esta en git, y el clon solo recibe lo que hay en un commit)
+
+> python probar_en_frio.py
+PASA  FRIO-1 clon limpio -> 75 archivos llegan desde git
+PASA  FRIO-2 instalacion -> 2 comandos del README terminaron bien
+PASA  FRIO-3 pruebas -> 115 passed, 3 skipped, 1 warning in 1.15s
+PASA  FRIO-4 arranque -> /salud responde {'estado': 'ok',
+      'modelo_activo': 'simulado', 'entorno': 'desarrollo', 'modelo':
+      'sin clave'}
+PASA  FRIO-5 consulta -> fuentes: ['[doc2]']
+
+5 de 5 pasos cumplidos

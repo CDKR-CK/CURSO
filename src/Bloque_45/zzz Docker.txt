@@ -1,0 +1,36 @@
+activar todo:
+docker compose up -d --build
+
+desactivar todo:
+docker compose down
+
+Chat:
+http://127.0.0.1:8080
+
+
+Por separado:
+
+Interfaz web (servicio interfaz, puerto 8080)
+docker compose build interfaz
+docker compose up -d interfaz
+curl.exe http://127.0.0.1:8080/salud
+El chat queda en http://127.0.0.1:8080.
+docker compose down interfaz
+
+
+API (servicio api, puerto 8000)
+docker compose build api
+docker compose up -d api
+docker compose ps
+curl.exe http://127.0.0.1:8000/salud
+docker compose down api
+
+
+
+
+
+
+
+
+
+

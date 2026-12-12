@@ -1,0 +1,142 @@
+LECCION 45-02: prueba cruzada de transferencia (CHOCOLATERIA CK)
+
+Paso 1: preparar la sesion
+
+> python generar_api_md.py --comprobar
+docs/api.md esta al dia con el servicio
+
+> python probar_en_frio.py        (en una copia del repositorio, con Bloque_45 en un commit)
+PASA  FRIO-1 clon limpio -> 64 archivos llegan desde git
+PASA  FRIO-2 instalacion -> 2 comandos del README terminaron bien
+PASA  FRIO-3 pruebas -> 107 passed, 3 skipped, 1 warning in 1.29s
+PASA  FRIO-4 arranque -> /salud responde {'estado': 'ok',
+      'modelo_activo': 'simulado', 'entorno': 'desarrollo', 'modelo':
+      'sin clave'}
+PASA  FRIO-5 consulta -> fuentes: ['[doc2]']
+
+5 de 5 pasos cumplidos
+
+Paso 2: respuestas reales del servicio que vio la lectora
+
+/pedidos/CH-1003                      -> 404 {'codigo': 'no_encontrado', 'mensaje': 'No existe el pedido CH-1003.'}
+/consulta "return policy"             -> 200 {'respuesta': 'No tengo información suficiente para responder esa pregunta.', 'fuentes': []}
+/consulta "Cuanto tarda mi pedido?"   -> 200 {'respuesta': 'No tengo información suficiente para responder esa pregunta.', 'fuentes': []}
+/consulta "Cuanto demora mi pedido?"  -> 200 ... [doc1]   ("demora" si es palabra clave: es un problema de sinonimos)
+
+Paso 4: el registro con la primera pasada
+
+> python registrar_transferencia.py --escribir
+pasada 1: 34 min, 2 preguntas, no cumple
+6 observaciones: 4 resueltas, 2 declaradas
+registro escrito en docs/prueba_transferencia.md
+
+Paso 5: el verificador, antes de los arreglos
+
+> python verificar_transferencia.py
+PASA  TRA-1 estructura -> 6 observaciones completas
+FALLA TRA-2 meta cumplida -> la ultima pasada tardo 34 min con 2
+      preguntas
+PASA  TRA-3 preguntas -> las preguntas de cada pasada coinciden
+FALLA TRA-4 arreglos aplicados -> T-01: docs/api.md no dice 'Pedidos
+      que existen'; T-02: docs/api.md no dice 'Campos de la
+      respuesta'; T-03: docs/api.md no dice 'En Windows PowerShell';
+      T-04: docs/api.md no dice 'E-08'
+PASA  TRA-5 producto declarado -> lo que es del producto se declara
+      como limitacion
+PASA  TRA-6 registro vigente -> registro 5ae5896439d5
+
+4 de 6 comprobaciones cumplidas
+
+Paso 6: arreglos en ejemplos_api.py, generar_api_md.py, servicio/main.py y README.md
+
+> python -c "from servicio.main import app; ..."      (el contrato ahora declara el 503 de /salud)
+GET /salud ['200', '503']
+POST /consulta ['200', '422', '503']
+GET /pedidos/{pedido_id} ['200', '404', '422']
+
+> python generar_api_md.py
+escrito docs/api.md: 9 ejemplos ejecutados
+> python generar_api_md.py --comprobar
+docs/api.md esta al dia con el servicio
+
+Con el servicio arriba (python -m uvicorn servicio.main:app --port 8000), en PowerShell:
+> python -c "import httpx2; r = httpx2.get('http://127.0.0.1:8000/pedidos/CH-1001'); print(r.status_code, r.json())"
+200 {'pedido_id': 'CH-1001', 'estado': 'en tránsito, llega en 2 días hábiles'}
+
+> python verificar_transferencia.py
+PASA  TRA-1 estructura -> 6 observaciones completas
+FALLA TRA-2 meta cumplida -> la ultima pasada tardo 34 min con 2
+      preguntas
+PASA  TRA-3 preguntas -> las preguntas de cada pasada coinciden
+PASA  TRA-4 arreglos aplicados -> 4 arreglos aparecen donde se dijo
+PASA  TRA-5 producto declarado -> lo que es del producto se declara
+      como limitacion
+PASA  TRA-6 registro vigente -> registro 5ae5896439d5
+
+5 de 6 comprobaciones cumplidas
+
+Paso 7: la segunda pasada
+
+> python registrar_transferencia.py --escribir
+pasada 1: 34 min, 2 preguntas, no cumple
+pasada 2: 19 min, 0 preguntas, cumple la meta
+6 observaciones: 4 resueltas, 2 declaradas
+registro escrito en docs/prueba_transferencia.md
+
+> python verificar_transferencia.py
+PASA  TRA-1 estructura -> 6 observaciones completas
+PASA  TRA-2 meta cumplida -> la pasada 2 llego en 19 min y sin
+      preguntas
+PASA  TRA-3 preguntas -> las preguntas de cada pasada coinciden
+PASA  TRA-4 arreglos aplicados -> 4 arreglos aparecen donde se dijo
+PASA  TRA-5 producto declarado -> lo que es del producto se declara
+      como limitacion
+PASA  TRA-6 registro vigente -> registro af60771afc79
+
+6 de 6 comprobaciones cumplidas
+
+Paso 8: fallos provocados (cada uno sobre una copia; todo cambio de datos
+tambien cambia la huella, por eso TRA-6 falla en todos)
+
+a) La pasada 2 dice 1 pregunta que ninguna observacion registra:
+FALLA TRA-2 meta cumplida -> la ultima pasada tardo 19 min con 1
+      preguntas
+FALLA TRA-3 preguntas -> pasada 2: dice 1 y las observaciones suman 0
+
+b) T-04 dice que no obligo a preguntar:
+FALLA TRA-3 preguntas -> pasada 1: dice 2 y las observaciones suman 1
+
+c) La verificacion de T-04 busca "E-99":
+FALLA TRA-4 arreglos aplicados -> T-04: docs/api.md no dice 'E-99'
+
+d) T-05 sin su limitacion:
+FALLA TRA-5 producto declarado -> T-05: sin limitacion LIM-xx
+
+e) Se cambia el lector sin regenerar el registro:
+FALLA TRA-6 registro vigente -> huella af60771afc79, el registro es
+      384de9bcd370
+
+Paso 9 y "Como se prueba"
+
+> python -m pytest tests/parciales/test_transferencia.py -q
+.....                                                                    [100%]
+5 passed in 0.03s
+
+> python verificar_readme.py
+PASA  README-1 secciones -> 10 secciones presentes
+PASA  README-2 variables -> 4 variables, todas documentadas
+PASA  README-3 comandos -> 10 comandos apuntan a archivos que existen
+PASA  README-4 rutas -> 26 rutas citadas, todas existen
+PASA  README-5 puertos -> puertos del README: 8000, 8080
+PASA  README-6 secretos -> ninguna clave ni valor de secreto
+PASA  README-7 version de Python -> el README y la imagen coinciden:
+      Python 3.14
+PASA  README-8 pruebas -> el comando de pruebas del README termina
+      bien
+
+8 de 8 comprobaciones cumplidas
+
+> python -m pytest -q
+........................................................................ [ 65%]
+........s..s..s.......................                                   [100%]
+107 passed, 3 skipped in 0.62s

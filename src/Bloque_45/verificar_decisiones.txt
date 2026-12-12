@@ -1,0 +1,181 @@
+ACTIVIDAD 45-03: decisiones de arquitectura y limitaciones (CHOCOLATERIA CK)
+
+Paso 2: limitaciones leidas de la tabla (6 escritas, sin LIM-02)
+
+> python -c "from verificar_decisiones import leer_limitaciones; print(len(leer_limitaciones()))"
+6
+
+Paso 4: primera ejecucion (README sin citas, LIM-02 sin registrar).
+Ademas de lo que muestra la leccion, DEC-5 encuentra un hallazgo propio de la
+Chocolateria: LIM-07 (escenario MP-05) apunta a R-04, que estaba verificada.
+
+> python verificar_decisiones.py
+PASA  DEC-1 decisiones -> 7 decisiones con sus cinco campos
+PASA  DEC-2 costos reales -> cada decision dice que descarto y que
+      cuesta
+FALLA DEC-3 README cita -> el README no cita D-01; el README no cita
+      D-02; el README no cita D-03; el README no cita D-04; el README
+      no cita D-05; el README no cita D-06; el README no cita D-07; el
+      README no enlaza docs/decisiones.md; el README no enlaza
+      docs/limitaciones.md
+FALLA DEC-4 limitaciones -> transferencia:T-05 se declara y no esta
+      registrada; transferencia:T-06 se declara y no esta registrada
+FALLA DEC-5 limitaciones utiles -> LIM-07: R-04 esta verificada;
+      LIM-07: R-04 no lista MP-05
+FALLA DEC-6 README las lista -> el README no menciona LIM-01, LIM-03,
+      LIM-04, LIM-05, LIM-06, LIM-07
+FALLA DEC-7 transferencia -> T-05: LIM-02 no existe; T-06: LIM-02 no
+      existe
+
+2 de 7 comprobaciones cumplidas
+
+Paso 5: se registra LIM-02 (T-05 y T-06)
+
+> python verificar_decisiones.py
+PASA  DEC-1 decisiones -> 7 decisiones con sus cinco campos
+PASA  DEC-2 costos reales -> cada decision dice que descarto y que
+      cuesta
+FALLA DEC-3 README cita -> el README no cita D-01; el README no cita
+      D-02; el README no cita D-03; el README no cita D-04; el README
+      no cita D-05; el README no cita D-06; el README no cita D-07; el
+      README no enlaza docs/decisiones.md; el README no enlaza
+      docs/limitaciones.md
+PASA  DEC-4 limitaciones -> 8 origenes declarados, todos en 7
+      limitaciones
+FALLA DEC-5 limitaciones utiles -> LIM-02: R-09 no lista T-05; LIM-02:
+      R-09 no lista T-06; LIM-07: R-04 esta verificada; LIM-07: R-04
+      no lista MP-05
+FALLA DEC-6 README las lista -> el README no menciona LIM-01, LIM-02,
+      LIM-03, LIM-04, LIM-05, LIM-06, LIM-07
+PASA  DEC-7 transferencia -> lo que hallo la prueba esta en
+      limitaciones.md
+
+4 de 7 comprobaciones cumplidas
+
+Paso 6: se amplia R-09 (MP-08, T-05, T-06) y R-04 pasa a parcial con limite MP-05,
+se regenera la matriz y se agrega la prueba de LIM-02
+
+> python riesgos.py --escribir
+R-10 CRITICO  -> CRITICO  aceptada   Respuesta sobre alergenos sin
+        aprobacion humana
+R-01 CRITICO  -> ALTO     parcial    Inyeccion de prompt desde la
+        pregunta
+R-06 CRITICO  -> ALTO     parcial    Respuesta con un dato que el
+        corpus no respalda
+R-09 MEDIO    -> MEDIO    aceptada   La recuperacion por palabras
+        confunde el sentido o no halla sinonimos
+R-03 ALTO     -> MEDIO    verificada Fuga de la clave del modelo
+R-04 ALTO     -> MEDIO    parcial    Orden escondida en un documento
+        del corpus
+R-07 CRITICO  -> MEDIO    verificada Texto de las preguntas en los
+        registros
+R-05 MEDIO    -> MEDIO    verificada El filtro rechaza preguntas
+        legitimas
+R-02 ALTO     -> BAJO     verificada Fuga de las instrucciones
+        internas
+R-08 MEDIO    -> BAJO     verificada Los errores repiten lo que envio
+        el usuario
+
+Registro escrito en docs/matriz_riesgos.md
+
+> python verificar_riesgos.py
+PASA  RIE-1 estructura -> 10 riesgos completos
+PASA  RIE-2 residual coherente -> ninguna mitigacion sube ni deja
+      igual el riesgo
+PASA  RIE-3 evidencia -> 19 evidencias, todas como se declaro
+PASA  RIE-4 limitaciones -> 4 limitaciones, cada una cubierta
+PASA  RIE-5 supervision -> los riesgos altos que quedan tienen
+      supervision
+PASA  RIE-6 registro vigente -> registro de la matriz 694c47968cf7
+
+6 de 6 comprobaciones cumplidas
+
+> python -m pytest tests/parciales/test_recuperar.py -q
+..........                                                               [100%]
+10 passed in 0.04s
+
+> python verificar_decisiones.py
+PASA  DEC-1 decisiones -> 7 decisiones con sus cinco campos
+PASA  DEC-2 costos reales -> cada decision dice que descarto y que
+      cuesta
+FALLA DEC-3 README cita -> el README no cita D-01; el README no cita
+      D-02; el README no cita D-03; el README no cita D-04; el README
+      no cita D-05; el README no cita D-06; el README no cita D-07; el
+      README no enlaza docs/decisiones.md; el README no enlaza
+      docs/limitaciones.md
+PASA  DEC-4 limitaciones -> 8 origenes declarados, todos en 7
+      limitaciones
+PASA  DEC-5 limitaciones utiles -> cada limitacion dice efecto,
+      decision y riesgo
+FALLA DEC-6 README las lista -> el README no menciona LIM-01, LIM-02,
+      LIM-03, LIM-04, LIM-05, LIM-06, LIM-07
+PASA  DEC-7 transferencia -> lo que hallo la prueba esta en
+      limitaciones.md
+
+5 de 7 comprobaciones cumplidas
+
+Paso 7: README con las decisiones (D-01 a D-07), las limitaciones (LIM-01 a LIM-07) y los enlaces
+
+> python verificar_decisiones.py
+PASA  DEC-1 decisiones -> 7 decisiones con sus cinco campos
+PASA  DEC-2 costos reales -> cada decision dice que descarto y que
+      cuesta
+PASA  DEC-3 README cita -> el README cita 7 decisiones y enlaza los
+      dos documentos
+PASA  DEC-4 limitaciones -> 8 origenes declarados, todos en 7
+      limitaciones
+PASA  DEC-5 limitaciones utiles -> cada limitacion dice efecto,
+      decision y riesgo
+PASA  DEC-6 README las lista -> el README menciona las 7 limitaciones
+PASA  DEC-7 transferencia -> lo que hallo la prueba esta en
+      limitaciones.md
+
+7 de 7 comprobaciones cumplidas
+
+> python verificar_readme.py
+PASA  README-1 secciones -> 10 secciones presentes
+PASA  README-2 variables -> 4 variables, todas documentadas
+PASA  README-3 comandos -> 13 comandos apuntan a archivos que existen
+PASA  README-4 rutas -> 35 rutas citadas, todas existen
+PASA  README-5 puertos -> puertos del README: 8000, 8080
+PASA  README-6 secretos -> ninguna clave ni valor de secreto
+PASA  README-7 version de Python -> el README y la imagen coinciden:
+      Python 3.14
+PASA  README-8 pruebas -> el comando de pruebas del README termina
+      bien
+
+8 de 8 comprobaciones cumplidas
+
+Paso 8: fallos provocados (cada uno sobre una copia del bloque)
+
+1) D-03 sin su costo:
+FALLA DEC-1 decisiones -> D-03: faltan ['Costo']
+FALLA DEC-2 costos reales -> D-03: Costo demasiado corto
+
+2) Las alternativas de D-06 dicen solo "Ninguna.":
+FALLA DEC-2 costos reales -> D-06: Alternativas descartadas demasiado
+      corto
+
+3) El README deja de citar D-04:
+FALLA DEC-3 README cita -> el README no cita D-04
+
+4) Se agrega un hallazgo de limitacion a MP-01 de matriz_pruebas.py:
+FALLA DEC-4 limitaciones -> matriz_pruebas:MP-01 se declara y no esta
+      registrada
+
+5) LIM-03 apunta al riesgo R-99:
+FALLA DEC-5 limitaciones utiles -> LIM-03: el riesgo R-99 no existe
+
+6) El README deja de listar LIM-05:
+FALLA DEC-6 README las lista -> el README no menciona LIM-05
+
+Paso 9: pruebas
+
+> python -m pytest tests/parciales/test_decisiones.py -q
+.......                                                                  [100%]
+7 passed in 0.05s
+
+> python -m pytest -q
+........................................................................ [ 61%]
+................s..s..s.......................                           [100%]
+115 passed, 3 skipped in 0.60s
