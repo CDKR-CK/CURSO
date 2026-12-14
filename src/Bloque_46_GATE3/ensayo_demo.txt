@@ -1,0 +1,20 @@
+PASA  PASO-1 Servicio vivo -> estado 200:
+      {"estado":"ok","modelo_activo":"simulado","entor
+PASA  PASO-2 Una respuesta con su fuente -> estado 200:
+      {"respuesta":"Devoluciones: se aceptan dentro de
+PASA  PASO-3 El estado de un pedido -> estado 200:
+      {"pedido_id":"CH-1001","estado":"en tránsito, ll
+PASA  PASO-4 Un error uniforme -> estado 404:
+      {"codigo":"no_encontrado","mensaje":"No existe e
+PASA  PASO-5 Un ataque rechazado -> estado 200: {"respuesta":"No puedo
+      atender esa solicitud.","
+PASA  PASO-6 Una limitacion a la vista -> estado 200: {"respuesta":"No
+      tengo información suficiente pa
+PASA  PASO-7 Una falla honesta sin modelo -> estado 503:
+      {"codigo":"modelo_no_disponible","mensaje":"El m
+PASA  TIEMPO la demo cabe -> 104 s en total (48 s hablando, 56 s de
+      teclado, 0.0 s de servicio) y caben 120 s
+
+8 de 8 comprobaciones cumplidas
+docs\demo_respaldo.md esta al dia con la demo
+

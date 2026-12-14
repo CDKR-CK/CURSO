@@ -1,0 +1,11 @@
+PASA  RIE-1 estructura -> 11 riesgos completos
+PASA  RIE-2 residual coherente -> ninguna mitigacion sube ni deja
+      igual el riesgo
+PASA  RIE-3 evidencia -> 21 evidencias, todas como se declaro
+PASA  RIE-4 limitaciones -> 4 limitaciones, cada una cubierta
+PASA  RIE-5 supervision -> los riesgos altos que quedan tienen
+      supervision
+PASA  RIE-6 registro vigente -> registro de la matriz 7d62ce37491e
+
+6 de 6 comprobaciones cumplidas
+

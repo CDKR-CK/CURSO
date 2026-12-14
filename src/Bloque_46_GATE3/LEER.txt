@@ -1,0 +1,165 @@
+Estimados,
+
+Gate 3 / Capstone: Asistente de chat de atencion al cliente de la CHOCOLATERIA CK,
+con el modelo real de Gemini (gemini-3.5-flash-lite), demo en vivo y defensa tecnica
+(lecciones 46-01, 46-02 y 46-03).
+
+Que cambio respecto del Bloque 45:
+  - Cliente real de Gemini con google-genai 3.1.0 (servicio/respaldo.py): espera maxima
+    de 15 s; clave, cuota o red -> 503 a la vista. Gemini es el modelo por omision (D-08).
+  - Campo opcional "modelo" en POST /consulta (real o simulado; otro valor -> 422) y la
+    respuesta dice que modelo contesto (D-09). Saludo sin llamar al modelo (D-10).
+  - Interfaz web en modo oscuro con lista desplegable Gemini / Simulado.
+  - Respaldo retirado: se cumplio su condicion de retiro (docs/respaldos.md).
+  - R-11 y LIM-08: costo, cuota, red y latencia del modelo real.
+  - Guion de la defensa con su medidor, ensayo de la demo con su respaldo, rubrica y
+    verificador del Gate 3.
+
+Resultado (con el modelo simulado; sin llamar a Gemini):
+  python -m pytest -q                          165 passed, 5 skipped (las 5 llaman a Gemini)
+  python generar_api_md.py --comprobar         docs/api.md esta al dia (12 ejemplos)
+  python verificar_readme.py                   8 de 8
+  python verificar_riesgos.py                  6 de 6
+  python verificar_decisiones.py               7 de 7
+  python verificar_transferencia.py            6 de 6
+  python medir_guion.py                        9 de 9
+  python ensayo_demo.py --comprobar            8 de 8, respaldo al dia
+  python probar_en_frio.py                     5 de 5 (en un clon temporal con commit)
+  python verificar_gate3.py --con-docker       93.2 de 100 antes del commit: fallan solo
+                                               frio y registro, que necesitan el commit
+
+Con Docker: api healthy con "modelo_activo":"real" e interfaz healthy; Gemini respondio
+por la interfaz "5 dias corridos" con la fuente [doc2].
+
+Todos los comandos se ejecutan desde esta carpeta (Bloque_46_GATE3), con el entorno
+virtual activo. En PowerShell:
+  $env:VIRTUAL_ENV = "D:\DiscoX\GIT\CURSO\venv"; $env:PATH = "$env:VIRTUAL_ENV\Scripts;$env:PATH"
+
+
+ENTREGA:
+
+Entregables del Gate 3 (rubrica_gate3.py):
+Dockerfile
+compose.yaml
+servicio/main.py
+README.md
+docs/matriz_pruebas.md
+docs/matriz_riesgos.md
+ensayo_demo.py
+docs/demo_respaldo.md
+docs/defensa.md
+
+Informe y maquinaria del Gate 3:
+docs/gate3.md
+medir_guion.py
+rubrica_gate3.py
+verificar_gate3.py
+tests/parciales/test_guion.py
+tests/parciales/test_ensayo_demo.py
+tests/parciales/test_gate3.py
+
+Codigo del servicio y de la interfaz:
+servicio/__init__.py
+servicio/cadena.py
+servicio/config.py
+servicio/contratos.py
+servicio/errores.py
+servicio/esquemas.py
+servicio/fundamentacion.py
+servicio/logica.py
+servicio/respaldo.py
+servicio/seguridad.py
+interfaz/main.py
+interfaz/Dockerfile
+interfaz/requirements.txt
+interfaz/.dockerignore
+requirements.txt
+requirements-dev.txt
+.env.example
+.dockerignore
+
+Pruebas:
+tests/conftest.py
+tests/test_api.py
+tests/parciales/test_respaldo.py
+tests/parciales/test_seguridad.py
+tests/parciales/test_readme.py
+(y el resto de tests/parciales/, sin cambios desde el Bloque 45)
+
+Documentacion:
+docs/api.md
+docs/decisiones.md
+docs/limitaciones.md
+docs/respaldos.md
+docs/registro_ejecucion.md
+docs/verificacion_cruzada.md
+docs/pruebas_parciales.md
+docs/capturas.md
+docs/capturas/
+docs/ficha_diseno_funcional.md
+docs/revision_alcance.md
+docs/diagrama_arquitectura_01.png
+docs/bitacora_ajustes.md
+docs/diagnosticos.md
+docs/prueba_transferencia.md
+docs/diario_de_friccion.md
+docs/matriz_modelo.md
+
+Verificadores y datos de prueba:
+ejemplos_api.py
+generar_api_md.py
+riesgos.py
+matriz_pruebas.py
+matriz_modelo.py
+ejecutar_matriz.py
+ataques.py
+alucinaciones.py
+dobles.py
+transferencia.py
+registrar_transferencia.py
+escenarios.py
+ejecutar_escenarios.py
+casos.py
+registrar_ejecucion.py
+ficha_datos.py
+verificar_ficha.py
+verificar_ficha_completa.py
+verificar_servicio.py
+verificar_dockerfile.py
+verificar_entrega.py
+verificar_stack.py
+verificar_matriz.py
+verificar_parciales.py
+verificar_ejecucion.py
+verificar_registro.py
+verificar_mitigaciones.py
+verificar_riesgos.py
+verificar_decisiones.py
+verificar_transferencia.py
+verificar_readme.py
+probar_en_frio.py
+contar_friccion.py
+buscar_secretos.py
+
+Salidas por consola:
+pytest.txt
+generar_api_md.txt
+verificar_readme.txt
+verificar_riesgos.txt
+verificar_decisiones.txt
+verificar_transferencia.txt
+medir_guion.txt
+ensayo_demo.txt
+contar_friccion.txt
+verificar_mitigaciones.txt
+verificar_servicio.txt
+verificar_matriz.txt
+verificar_parciales.txt
+verificar_dockerfile.txt
+verificar_entrega.txt
+verificar_ficha_completa.txt
+buscar_secretos.txt
+probar_en_frio.txt
+verificar_gate3.txt
+
+Gracias!

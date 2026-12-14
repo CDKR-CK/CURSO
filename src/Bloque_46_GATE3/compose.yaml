@@ -1,0 +1,37 @@
+# DOCKER: levanta la solucion completa de la CHOCOLATERIA CK (API + interfaz).
+#   docker compose up -d --build     (desde esta carpeta)
+#   docker compose down
+name: chocolateria
+
+services:
+  api:
+    build: .
+    image: chocolateria/api:1.0
+    # El secreto GEMINI_API_KEY llega SOLO desde el .env de la raiz del
+    # repositorio (env_file). Si el archivo no existe, la API arranca igual,
+    # pero con MODELO=real /salud responde 503 "falta GEMINI_API_KEY".
+    env_file:
+      - path: ../../.env
+        required: false
+    # Configuracion (no son secretos). ":-" usa el valor de la terminal y, si
+    # no existe, el que sigue. Por omision: Gemini real (decision D-08).
+    environment:
+      MODELO: ${MODELO:-real}
+      GEMINI_MODELO: ${GEMINI_MODELO:-gemini-3.5-flash-lite}
+    ports:
+      - "8000:8000"
+    # El control de salud esta en el Dockerfile (GET /salud)
+
+  interfaz:
+    build: ./interfaz
+    image: chocolateria/interfaz:1.0
+    # La interfaz no recibe la clave (D-05): solo la direccion de la API y el
+    # nombre del modelo, para mostrarlo en la lista desplegable.
+    environment:
+      API_URL: http://api:8000
+      GEMINI_MODELO: ${GEMINI_MODELO:-gemini-3.5-flash-lite}
+    ports:
+      - "8080:8000"
+    depends_on:
+      api:
+        condition: service_healthy

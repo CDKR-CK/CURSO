@@ -1,0 +1,3 @@
+Ficha: ficha_diseno_funcional.md | Revision: revision_alcance.md
+Ficha verificada: las cinco secciones son coherentes
+

@@ -1,0 +1,10 @@
+PASA  MAT-1 estructura -> 8 escenarios, los tres tipos
+PASA  MAT-2 esperado claro -> estado y contenido en cada esperado
+PASA  MAT-3 trazabilidad -> 10 requisitos, con los imprescindibles
+PASA  MAT-4 registro vigente -> registro de la matriz 46c5c61546cb
+PASA  MAT-5 fallas clasificadas -> 3 limitacion(es) declarada(s)
+PASA  MAT-6 sin errores 5xx -> ningun 5xx inesperado; 503 declarado en
+      MP-08
+
+6 de 6 comprobaciones cumplidas
+

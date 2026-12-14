@@ -1,0 +1,9 @@
+# DOCKER (imagen de la API): lo que necesita el servicio en produccion.
+# Lo instala el Dockerfile de la raiz. Versiones fijas (==).
+# El entorno virtual no lo instala directo: lo incluye requirements-dev.txt.
+fastapi==0.143.0
+uvicorn==0.54.0
+pydantic==2.14.3
+starlette==1.10.0
+# Cliente oficial de Gemini (modelo real, Gate 3)
+google-genai==3.1.0

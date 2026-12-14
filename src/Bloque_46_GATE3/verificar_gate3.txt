@@ -1,0 +1,47 @@
+PASA  ficha -> 1 de 1
+PASA  decisiones -> 7 de 7
+FALLA frio -> 0 de 1: FRIO-1 clon limpio -> src/Bloque_46_GATE3/ no
+      llega desde git: falta git add y git commit
+PASA  demo -> 8 de 8
+PASA  respaldo -> 8 de 8
+PASA  mitigaciones -> 17 de 17
+PASA  ia -> 46 de 46
+PASA  servicio -> 9 de 9
+PASA  api_md -> 1 de 1
+PASA  dockerfile -> 7 de 7
+PASA  compose -> 7 de 7
+PASA  pytest -> 165 de 165
+PASA  matriz -> 6 de 6
+PASA  parciales -> 5 de 5
+PASA  riesgos -> 6 de 6
+PASA  secretos -> 5 de 5
+PASA  readme -> 8 de 8
+PASA  transferencia -> 6 de 6
+PASA  guion -> 9 de 9
+PASA  stack -> 7 de 7
+PASA  ejecucion -> 5 de 5
+FALLA registro -> 5 de 6: REG-3 commit vigente -> se ejecutó con
+      cambios sin confirmar
+
+C1 Problema, requerimientos y arquitectura  10.0 / 10
+C2 Funcionamiento end-to-end                18.8 / 25
+C3 Integracion IA, orquestacion y RAG       15.0 / 15
+C4 Backend FastAPI y Docker                 15.0 / 15
+C5 QA, pruebas y evaluacion de calidad      10.0 / 10
+C6 Seguridad, riesgos y trazabilidad         9.4 / 10
+C7 Documentacion tecnica                     5.0 / 5
+C8 Demo y defensa tecnica                   10.0 / 10
+
+Puntaje: 93.2 de 100 (umbral 60)
+Nota: 6.5 (escala 1 a 7; 60 puntos dan 4.0)
+FALLA NC-1 La solucion se ejecuta de punta a punta en el entorno
+      contenerizado -> falla frio
+PASA  NC-2 El servicio expone endpoints funcionales y validados
+PASA  NC-4 Sin credenciales ni datos reales en el repositorio ni en el
+      corpus
+EVALUA NC-3 -> Que la demostracion corra en vivo, en la defensa.
+EVALUA NC-4 -> Que los datos del corpus sean simulados.
+
+Resultado: NO APRUEBA (un criterio no compensable falla)
+escrito docs\gate3.md
+

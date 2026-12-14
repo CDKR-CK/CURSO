@@ -1,0 +1,7 @@
+# ENTORNO VIRTUAL (desarrollo y pruebas): lo que se instala en el venv con
+#   python -m pip install -r requirements-dev.txt
+# Incluye todo lo del servicio (requirements.txt) y agrega lo de las pruebas.
+# Docker no lo usa.
+-r requirements.txt
+httpx2==2.16.0
+pytest==9.2.0

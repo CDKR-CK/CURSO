@@ -1,0 +1,11 @@
+PASA  TRA-1 estructura -> 6 observaciones completas
+PASA  TRA-2 meta cumplida -> la pasada 2 llego en 19 min y sin
+      preguntas
+PASA  TRA-3 preguntas -> las preguntas de cada pasada coinciden
+PASA  TRA-4 arreglos aplicados -> 4 arreglos aparecen donde se dijo
+PASA  TRA-5 producto declarado -> lo que es del producto se declara
+      como limitacion
+PASA  TRA-6 registro vigente -> registro af60771afc79
+
+6 de 6 comprobaciones cumplidas
+

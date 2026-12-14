@@ -1,0 +1,10 @@
+PASA  FRIO-1 clon limpio -> 111 archivos llegan desde git
+PASA  FRIO-2 instalacion -> 2 comandos del README terminaron bien
+PASA  FRIO-3 pruebas -> 165 passed, 5 skipped, 1 warning in 1.85s
+PASA  FRIO-4 arranque -> /salud responde {'estado': 'ok',
+      'modelo_activo': 'simulado', 'entorno': 'desarrollo', 'modelo':
+      'sin clave', 'gemini_modelo': 'gemini-3.5-flash-lite'}
+PASA  FRIO-5 consulta -> fuentes: ['[doc2]']
+
+5 de 5 pasos cumplidos
+

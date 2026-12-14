@@ -1,0 +1,4 @@
+# DOCKER (imagen de la interfaz): lo instala interfaz/Dockerfile.
+# La interfaz no llama a Gemini ni recibe la clave (D-05): no necesita google-genai.
+fastapi==0.143.0
+uvicorn==0.54.0

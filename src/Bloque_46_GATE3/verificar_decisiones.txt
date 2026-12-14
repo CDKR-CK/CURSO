@@ -1,0 +1,15 @@
+PASA  DEC-1 decisiones -> 10 decisiones con sus cinco campos
+PASA  DEC-2 costos reales -> cada decision dice que descarto y que
+      cuesta
+PASA  DEC-3 README cita -> el README cita 10 decisiones y enlaza los
+      dos documentos
+PASA  DEC-4 limitaciones -> 9 origenes declarados, todos en 8
+      limitaciones
+PASA  DEC-5 limitaciones utiles -> cada limitacion dice efecto,
+      decision y riesgo
+PASA  DEC-6 README las lista -> el README menciona las 8 limitaciones
+PASA  DEC-7 transferencia -> lo que hallo la prueba esta en
+      limitaciones.md
+
+7 de 7 comprobaciones cumplidas
+

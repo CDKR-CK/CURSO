@@ -1,0 +1,16 @@
+PASA  GUION-1 secciones y tiempo -> 5 secciones, 8 minutos en total
+PASA  GUION-2 palabras -> problema 112/130; arquitectura 204/260;
+      riesgos 186/260; cierre 89/130
+PASA  GUION-3 identificadores -> 21 identificadores citados, todos
+      existen
+PASA  GUION-4 riesgos mayores -> se nombran los de residual 20: R-10
+PASA  GUION-5 cifras -> 4 cifras citadas, todas coinciden
+PASA  GUION-6 tecnologias -> todas existen en el proyecto: FastAPI,
+      Docker, Gemini
+PASA  GUION-7 diapositivas -> 6 diapositivas cubren las 5 secciones
+PASA  GUION-8 demo -> los 7 pasos coinciden con ensayo_demo.py
+PASA  GUION-9 pendientes y secretos -> sin pendientes; ninguna clave
+      ni valor de secreto
+
+9 de 9 comprobaciones cumplidas
+
