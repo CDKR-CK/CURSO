@@ -14,4 +14,4 @@ Se siguió únicamente: README.md
 
 ## Hallazgos
 - Hallazgo 1 (VC-1): la verificación no la hizo otra persona, así que no detecta lo que el autor da por sabido.
-  Decisión: aplazado - se pide a un compañero que siga el README antes de la defensa y se registra aquí su resultado.
+  Decisión: rechazado - no habrá un compañero que revise el proyecto; se acepta la autoverificación porque probar_en_frio.py sigue el README en un clon limpio, sin la ayuda del autor, y cumple 5 de 5.

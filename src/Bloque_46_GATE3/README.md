@@ -288,7 +288,7 @@ efecto y lo que se decidió.
   matrices de pruebas y de riesgos, registro de la ejecución, prueba de
   transferencia, guion de la defensa (`docs/defensa.md`), respaldo de la
   demo (`docs/demo_respaldo.md`), informe del Gate (`docs/gate3.md`) y
-  lista de capturas (`docs/capturas.md`).
+  lista de fotos de la entrega (`Fotos/capturas.md`).
 - `ensayo_demo.py`, `medir_guion.py`, `rubrica_gate3.py` y
   `verificar_gate3.py`: la demo, el medidor del guion, la rúbrica y el
   verificador del Gate 3.

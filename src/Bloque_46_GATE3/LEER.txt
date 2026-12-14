@@ -96,8 +96,7 @@ docs/respaldos.md
 docs/registro_ejecucion.md
 docs/verificacion_cruzada.md
 docs/pruebas_parciales.md
-docs/capturas.md
-docs/capturas/
+Fotos/ (las fotos de la entrega y su lista, Fotos/capturas.md)
 docs/ficha_diseno_funcional.md
 docs/revision_alcance.md
 docs/diagrama_arquitectura_01.png
