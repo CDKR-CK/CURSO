@@ -5,8 +5,8 @@
 
 | Campo | Valor |
 |---|---|
-| Fecha (UTC) | 2026-12-14 22:53:28 |
-| Commit del código | e063b15 (sin cambios) |
+| Fecha (UTC) | 2026-12-14 23:43:14 |
+| Commit del código | 5e88563 (sin cambios) |
 | Python | 3.14.10 |
 | Imágenes | chocolateria/api:1.0 (healthy), chocolateria/interfaz:1.0 (healthy) |
 
