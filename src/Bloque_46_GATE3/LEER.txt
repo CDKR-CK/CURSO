@@ -25,8 +25,10 @@ Resultado (con el modelo simulado; sin llamar a Gemini):
   python medir_guion.py                        9 de 9
   python ensayo_demo.py --comprobar            8 de 8, respaldo al dia
   python probar_en_frio.py                     5 de 5 (en un clon temporal con commit)
-  python verificar_gate3.py --con-docker       93.2 de 100 antes del commit: fallan solo
-                                               frio y registro, que necesitan el commit
+  python registrar_ejecucion.py                registro con el commit e063b15 (sin cambios)
+  python verificar_registro.py                 6 de 6
+  python verificar_gate3.py --con-docker       APRUEBA: 100.0 de 100, nota 7.0 (22 de 22
+                                               fuentes; informe en docs/gate3.md)
 
 Con Docker: api healthy con "modelo_activo":"real" e interfaz healthy; Gemini respondio
 por la interfaz "5 dias corridos" con la fuente [doc2].
